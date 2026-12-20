@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://berryclean.github.io/sitemap.xml
