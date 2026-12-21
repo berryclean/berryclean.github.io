@@ -185,12 +185,16 @@
 .cafe-scene .bc-doll {
   transition: opacity 0.42s ease;
 }
+/* Swap the room & characters together. Keep the copy legible over the night fallback. */
 .cafe-scene .bc-morning,
-html[data-mode='light'] .cafe-scene .bc-night:has(+ .bc-morning.bc-ready) {
+html[data-mode='light'] :is(.bc-rounds,.bc-nap):not(:has([data-day-src])) .bc-night {
   opacity: 0;
 }
-html[data-mode='light'] .cafe-scene .bc-morning.bc-ready {
+html[data-mode='light'] :is(.bc-rounds,.bc-nap):not(:has([data-day-src])) .bc-morning.bc-ready {
   opacity: 1;
+}
+html[data-mode='light'] .shopfront:has(.bc-rounds [data-day-src]) :is(.pitch,.pick-note) {
+  background: var(--bar);
 }
 html[data-mode='light'] .cafe-scene .bc-stage {
   --stripe: #e07fa4;
@@ -1278,6 +1282,8 @@ html{scroll-padding-bottom:58px}footer.wrap{padding-bottom:calc(64px + env(safe-
 #shot .photo:not([href]) { cursor: default; }
 #shot .photo:not([href]) span { display: none; }
 #image-error, .static-copy, .answers p + p { margin-top: 1em; }
+#zoom-error { padding: 16px 20px; }
+#retry-tools { color: var(--acc-deep); text-decoration: underline; }
 #toolbox .kit-title p { max-width: 65ch; text-wrap: pretty; }
 .answers, .answers details { min-width: 0; overflow-wrap: anywhere; }
 .answers code { display: block; margin-block: 8px; font-size: .92em; user-select: all; }

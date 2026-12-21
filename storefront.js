@@ -1,6 +1,6 @@
 // Static storefront enhancements. The release links also work without scripting.
 (() => {
-if(!window.BerryScene || typeof catalog==='undefined' || !window.HTMLDialogElement)return;
+if(!window.BerryScene || !window.HTMLDialogElement)return;
 const shots = {
   "pc": [
     [
@@ -171,9 +171,9 @@ function describeTool(){
    $('.browse-tour').hidden=key!=='services';$('.next-tool').hidden=key==='services';
  }
 }
-function loadDayArt(){
+function loadDayArt(layer){
   if(root.dataset.mode!=='light')return;
-  for(const image of all('[data-day-src]')){
+  for(const image of layer.querySelectorAll('[data-day-src]')){
     const attr=image.localName==='img'?'src':'href';
     if(image.hasAttribute(attr))continue;
     image.onload=()=>{image.classList.add('bc-ready');image.removeAttribute('data-day-src')};
@@ -189,17 +189,22 @@ function render(){
   const theme = light ? 'Milk Tea' : 'Brown Sugar';
   const detail = {pc:'Home with the drive & scan categories on a café receipt', services:'Toolbox with search, categories & the tools grid'};
   img.alt=(detail[chosen.dataset.tool] || label+' with sample data')+' · '+theme;
-  $('figcaption span:nth-child(2)').textContent=preview+(nativeShot?' · Windows':' · Sample data');
-  loadDayArt();
+  const caption=preview+(nativeShot?' · Windows':' · Sample data');
+  $('figcaption span:nth-child(2)').textContent=caption;
+  $('#shot-title').textContent=label+' · '+caption;
   photo.href=src.replace('-1200.webp','.webp');
   photo.setAttribute('aria-haspopup','dialog');
-  photo.setAttribute('aria-label','Enlarge '+label+' screenshot');
+  photo.setAttribute('aria-label','Enlarge '+label+' screenshot · '+caption);
   $('figcaption span').textContent=label;
   mode.title=light?'Switch to brown sugar (dark)':'Switch to milk tea (light)';
   mode.setAttribute('aria-label',mode.title);mode.removeAttribute('aria-pressed');
   if($('.daylight')){$('.daylight').setAttribute('aria-label',mode.title);$('.daylight').title=mode.title;}
 }
-mode.onclick=()=>{root.dataset.mode=root.dataset.mode==='light'?'dark':'light';render()};
+mode.onclick=()=>{
+  root.dataset.mode=root.dataset.mode==='light'?'dark':'light';
+  loadDayArt($('.booth .bc-rounds'));
+  render();
+};
 photo.querySelector('img').addEventListener('error',()=>{
   $('#image-error').hidden=false;
   photo.removeAttribute('href');
@@ -231,11 +236,14 @@ all('[data-download]').forEach(link=>{
     $('#download-options').showModal();event.preventDefault();
   };
 });
+const zoomImage=$('#zoom img'),zoomError=$('#zoom-error');
+zoomImage.onerror=()=>{zoomImage.hidden=true;zoomError.hidden=false};
+enlarged.addEventListener('close',()=>{if(!enlarged.open)zoomImage.removeAttribute('src')});
 photo.onclick=event=>{
   if(!photo.hasAttribute('href') || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)return;
   event.preventDefault();
-  $('#shot-title').textContent=chosen.innerText.trim()+' · '+preview;
-  $('#zoom img').src=photo.href;$('#zoom img').alt=photo.querySelector('img').alt;
+  zoomImage.hidden=false;zoomError.hidden=true;
+  zoomImage.src=photo.href;zoomImage.alt=photo.querySelector('img').alt;
   enlarged.showModal();$('.scroll').scrollTo(0,0);
 };
 all('dialog').forEach(d=>{d.querySelector('.close').onclick=()=>d.close();d.onclick=e=>{if(e.target===d)d.close()};d.addEventListener('close',()=>{d.scrollTop=0})});
@@ -290,11 +298,12 @@ function showSheet(){
  if(!samplePanel.open||!largeDesk.matches||!slipData){releaseSheet();return}
  const {entries,total}=slipData;
  if(!handoff){
-   handoff=window.BerryScene.mount($('.slip-cell'));loadDayArt();
+   handoff=window.BerryScene.mount($('.slip-cell'));
    $('.slip-cell .bc-pause').setAttribute('aria-label','Pause sample animation');
 
    if(stage.dataset.paused==='true')$('.slip-cell .bc-pause').click();
    handoff.finish(entries,total); $('.slip-cell .bc-sheet text').textContent='Sample';
+   loadDayArt($('.slip-cell .bc-nap'));
  }else handoff.receipt(entries,total);
 }
 largeDesk.addEventListener('change',showSheet);
@@ -320,7 +329,24 @@ const categories={all:'All categories',images:'Images',pdf:'PDF',data:'Data',dev
 const q=$('#query'),filter=$('#group'),page=$('#page'),list=$('#results'),per=6;
 const chosenFirst=['photo-editor','pdf-merge','audio-trimmer','csv-studio','invoice-generator','qr-generator','image-compress','json-formatter','zip-create','unit-converter','word-counter','color-tools'];
 const priority=({id})=>{const order=chosenFirst.indexOf(id);return order<0?chosenFirst.length:order};
-const tools=catalog.map(t=>({...t,search:[t.title,t.id,t.detail].join(' ').toLowerCase()})).sort((a,b)=>priority(a)-priority(b));
+// Match common task wording & file suffixes without changing the shared directory.
+const aliases=new Map([['jpeg','jpg'],['yml','yaml'],['md','markdown'],['txt','text'],
+  ['pdfs','pdf'],['photos','image'],['photo','image'],['images','image']]);
+function terms(text){
+  const lower=text.toLowerCase().replace(/\bsha[ -](?=\d)/g,'sha').replace(/\bwi[ -]fi\b/g,'wifi');
+  return (lower.match(/[\p{L}\p{N}]+/gu)||[]).map(word=>aliases.get(word)||word);
+}
+const tasks={'pdf-merge':'join', 'csv-cleaner':'tidy', 'zip-tool':'unzip'};
+function indexTool(t){
+  let formats='';
+  if (/^(image-|batch-(resize|compress|convert|crop|rotate|images)|photo-editor|remove-metadata|images-to-pdf)/.test(t.id)) formats='jpg png webp avif';
+  if (/^(audio-|reverse-audio|normalize-audio|remove-silence|stereo-to-mono)/.test(t.id)) formats='mp3 wav m4a flac opus';
+  if (/^(video-|extract-audio|mute-video)/.test(t.id)) formats='mp4 mov webm mkv';
+  const name=terms(t.title).join(' ');
+  const search=terms([t.title,t.id,t.detail,...t.categories,tasks[t.id],formats].join(' ')).join(' ');
+  return {...t,name,search:' '+search+' '};
+}
+let tools;
 for(const [key,label] of Object.entries(categories))filter.add(new Option(label,key));
 
 const pen={
@@ -344,15 +370,29 @@ function toolLabel(group){
 }
 let hits=[],index=0;
 function search(){
- const words=q.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
- hits=tools.filter(t=>(filter.value==='all'||t.categories.includes(filter.value))&&words.every(word=>t.search.includes(word)));
+ $('#erase').hidden=!q.value;$('kbd').hidden=!!q.value;
+ if(!tools)return;
+ const words=terms(q.value);
+ if(words[0]==='convert'&&words.includes('to'))words.shift();
+ const phrase=words.join(' ');
+ const extensions=(q.value.match(/\.[a-z0-9]+/gi)||[]).flatMap(terms);
+ hits=!phrase&&q.value.trim()?[]:tools.filter(t=>(filter.value==='all'||t.categories.includes(filter.value))&&
+   words.every(word=>t.search.includes(word))&&extensions.every(ext=>t.search.includes(' '+ext+' ')));
+ // A named conversion is directional. Also recognize inputs like “MP3 to WAV”
+ // where the tool title describes a family of formats, not one file type.
+ if(words.length===3&&words[1]==='to'){
+   const id=words.join('-');
+   const direct=hits.filter(t=>t.id===id||t.name===phrase);
+   const outputs=hits.filter(t=>t.name.includes(' to '+words[2]));
+   if(direct.length||outputs.length)hits=direct.length?direct:outputs;
+ }else if(phrase)hits.sort((a,b)=>Number(b.name.includes(phrase))-Number(a.name.includes(phrase)));
  const pages=Math.ceil(hits.length/per);
  if(page.options.length!==pages){
    const options=document.createDocumentFragment();
    for(let i=1;i<=pages;i++)options.append(new Option(String(i),String(i-1)));
    page.replaceChildren(options);
  }
- $('#of').textContent='of '+pages; $('#erase').hidden=!q.value;$('kbd').hidden=!!q.value;
+ $('#of').textContent='of '+pages;
  display(0);
 }
 function display(n){
@@ -376,7 +416,35 @@ $('#prev').onclick=()=>gotoPage(index-1);$('#next').onclick=()=>gotoPage(index+1
 $('#erase').onclick=()=>{q.value='';search();q.focus()};$('#reset').onclick=()=>{filter.value='all';$('#erase').click()};
 q.addEventListener('keydown',e=>{if(e.key==='Escape'&&q.value){e.preventDefault();q.value='';search()}});
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.altKey&&e.key.toLowerCase()==='k'&&!$('dialog[open]')){e.preventDefault();q.focus({preventScroll:true});q.select();$('#toolbox').scrollIntoView({behavior:'instant'})}});
-search();
+// Import the integrity-checked directory when near Toolbox or on direct keyboard access.
+const nearby=new IntersectionObserver(entries=>{
+  if(entries.some(entry=>entry.isIntersecting))loadTools();
+},{rootMargin:'200px'});
+let loading=false;
+function loadTools(){
+  if(loading||tools)return;
+  loading=true;
+  nearby.disconnect();
+  $('.finder').removeEventListener('focusin',loadTools);
+  $('#retry-tools').hidden=true;
+  $('#matches').textContent='Loading tools…';
+  const script=document.importNode($('#catalog-source').content.firstElementChild,true);
+  script.onerror=()=>{
+    loading=false;
+    script.remove();
+    $('#matches').textContent='The tool list couldn’t load.';
+    $('#retry-tools').hidden=false;
+  };
+  script.onload=()=>{
+    loading=false;
+    tools=catalog.map(indexTool).sort((a,b)=>priority(a)-priority(b));
+    search();
+  };
+  document.head.append(script);
+}
+nearby.observe($('#toolbox'));
+$('.finder').addEventListener('focusin',loadTools);
+$('#retry-tools').onclick=()=>{loadTools();q.focus()};
 function stopSips(){if(!canMove())for(const a of $('.palette').getAnimations({subtree:true}))if(a.id==='serve')a.cancel()}
 new MutationObserver(stopSips).observe(stage,{attributes:true,attributeFilter:['class','data-paused']});motions.addEventListener('change',stopSips);
 

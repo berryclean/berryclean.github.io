@@ -165,7 +165,7 @@
 <path fill="url(#${prefix}teaBase)" fill-rule="evenodd" d="M46 185L49 225C51 248 170 248 172 225L175 185Z M87 192L79 201Q65 204 68 216Q69 226 84 228L86 235Q110 244 135 235L137 228Q155 226 154 215Q154 205 143 201L136 192Z"/>
 <path d="M49 197L52 224Q52 228 57 230" stroke="#f4f7e3" opacity=".45" stroke-width="4" fill="none" stroke-linecap="round"/>
 <path d="M39 193L43 226C44 254 177 254 178 226L182 193" fill="none" stroke="#381329" stroke-width="5" stroke-linecap="round"/>
-<g data-part="serious" opacity="0"><image width="221" height="262" href="assets/bc.243271b9d4733baa57.png"/><path d="M62 118Q74 128 92 129M129 129Q146 128 159 118M101 159Q110 154 120 159" stroke="#39152c" fill="none" stroke-width="6" stroke-linecap="round"/><path fill="#b6edff" stroke="#4e394a" stroke-width="2.6" d="M177 111q-16 23-1 23t1-23Z"/></g>
+<g data-part="serious" opacity="0"><image width="221" height="262" data-work-src="assets/bc.243271b9d4733baa57.png"/><path d="M62 118Q74 128 92 129M129 129Q146 128 159 118M101 159Q110 154 120 159" stroke="#39152c" fill="none" stroke-width="6" stroke-linecap="round"/><path fill="#b6edff" stroke="#4e394a" stroke-width="2.6" d="M177 111q-16 23-1 23t1-23Z"/></g>
 <g data-part="dusting" stroke="#40172d" stroke-width="4.1" stroke-linecap="round" stroke-linejoin="round">
 <defs>
  <linearGradient id="${prefix}stick9" x2="1" y2="0">
@@ -914,6 +914,11 @@
       if (key === 'hug' && elapsed - hugAt >= 2.55) hugAt = elapsed;
 
       if (key === 'work' || typeof key === 'number') {
+        const portrait = fx.serious.querySelector('[data-work-src]');
+        if (portrait) {
+          portrait.setAttribute('href', portrait.dataset.workSrc);
+          portrait.removeAttribute('data-work-src');
+        }
         let want = key === 'work' ? next : key;
         next = (want + 1) % 3;
         if (elapsed - workAt < (job ? 4.55 : 8.35)) {
@@ -1337,10 +1342,6 @@
         bindCuddle(part('resulttaro'),'result')(1);
         seat(part('resulttaro'))(-4);
         dustPaw({grip:part('resultgrip'),arm:part('resultdustArm'),fold:part('resultdustFold'),free:part('resultrestPaw')},15,180);
-        if(document.documentElement.dataset.mode==='light') for(const el of scene.querySelectorAll('.bc-nap [data-day-src]')) {
-          el.onload=()=>{el.classList.add('bc-ready');el.removeAttribute('data-day-src')};
-          el.setAttribute('href',el.dataset.daySrc);
-        }
       }
       const entries = $('.bc-entries');
       entries.replaceChildren();
