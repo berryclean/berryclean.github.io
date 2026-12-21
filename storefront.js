@@ -148,8 +148,8 @@ const preview=$('.edition strong').textContent;
 const photo=$('.photo'), enlarged=$('#zoom'),mode=$('#modeBtn');
 
 const stories={
- pc:['How much space do you need?', 'Set a free-space goal in Space planner. It counts what’s already free, then suggests files to cover the gap.', ['Clean less','See which caches you can spare & how far short you’d be without the others.'],['Cache Replay','See which files came back between scans, even if the total stayed the same.']],
- clean:['What can you leave alone?', 'Choose a share of your selected files by size. Compare two ways to make room with Clean less.',null,null],
+ pc:['How much space do you need?', 'Set a free-space goal in Space planner. It counts what’s already free, then suggests files to cover the gap.', ['Clean less','Compare two ways to reach your goal. You might be able to keep the whole browser cache.'],['Cache Replay','Spot files that came back after cleanup, even if the total stayed the same.']],
+ clean:['What can you leave alone?', 'Pick a few groups below, then compare clearing fewer files with clearing fewer cache groups.',null,null],
  apps:['What did that app leave behind?', 'After an uninstall, review leftover folders, shortcuts, registry entries & scheduled tasks.', ['Shared files','Shared installations get extra protection.'],['Before you confirm','Check every selected app, even those hidden by a filter.']],
  startup:['A quieter sign-in.', 'Keep an app installed without opening it every time you start Windows.', ['Impact','Low, medium & high are estimates, not measured boot times.'],['Drift check','See if a startup choice changed back.']],
  tweak:['Set up Windows your way.', 'Choose how windows snap or show full folder paths in File Explorer.', ['Services','Review the startup mode before you change it.'],['After a change','See which changes Windows confirmed, even if a later step failed.']],
@@ -161,9 +161,10 @@ let chosen=$('[data-tool][aria-pressed=true]');
 function describeTool(){
  const key=chosen.dataset.tool, info=stories[key], name=chosen.querySelector('span').textContent;
  $('#tour-title').textContent=info[0];$('#tour-text').textContent=info[1];
- const demo=key==='clean';$('#guide').hidden=demo;$('#picks').parentElement.hidden=!demo;
+ $('.ticket-count').textContent = `${pagesList.indexOf(chosen)+1} / ${pagesList.length}`;
+  const demo=key==='clean';$('#guide').hidden=demo;$('#picks').parentElement.hidden=!demo;
  if(!demo){
-   $('.next-tool').textContent=key==='pc'?'Try Clean less →':'Next screen →';
+   $('.next-tool').textContent=key==='pc'?'Try Clean less →':'Next: '+pagesList[(pagesList.indexOf(chosen)+1)%pagesList.length].querySelector('span').textContent+' →';
    $('#guide-icon').src=chosen.querySelector('img').src;$('#guide-name').textContent=name;
    const list=$('#guide-lines');list.replaceChildren();
    for(const [term,explanation] of info.slice(2)){list.append(node('dt',term),node('dd',explanation))}
@@ -183,7 +184,7 @@ function loadDayArt(){
 function render(){
   const label=chosen.querySelector('span').textContent, light=root.dataset.mode==='light';
   const img=photo.querySelector('img');
-  const [src,w,h]=shots[chosen.dataset.tool][light?1:0];img.width=w;img.height=h;img.src=src;
+  const [src,w,h]=shots[chosen.dataset.tool][light?1:0];img.width=w;img.height=h;if(img.getAttribute('src')!==src||img.complete&&!img.naturalWidth)img.src=src;
   const nativeShot=['pc','services'].includes(chosen.dataset.tool);
   const theme = light ? 'Milk Tea' : 'Brown Sugar';
   const detail = {pc:'Home with the drive & scan categories on a café receipt', services:'Toolbox with search, categories & the tools grid'};
@@ -278,7 +279,7 @@ for(const [owner] of groups){
 }
 function update(){
  const on=new Set([...all('#picks :checked')].map(box=>box.value));picks=sample.filter(f=>on.has(f.owner));
- $('#sum').textContent=picks.length===1?'Pick another group':picks.length?`${mb(sum(picks))} picked`:'Pick a group';
+ $('#sum').textContent=picks.length===1?'Add another group':picks.length?`${mb(sum(picks))} picked`:'Pick a group';
  $('#compare').disabled=picks.length<2;
 }
 update();crew.settle(pickedCount());
@@ -291,9 +292,9 @@ function showSheet(){
  if(!handoff){
    handoff=window.BerryScene.mount($('.slip-cell'));loadDayArt();
    $('.slip-cell .bc-pause').setAttribute('aria-label','Pause sample animation');
-   $('.slip-cell .bc-sheet text').textContent='Sample';
+
    if(stage.dataset.paused==='true')$('.slip-cell .bc-pause').click();
-   handoff.finish(entries,total);
+   handoff.finish(entries,total); $('.slip-cell .bc-sheet text').textContent='Sample';
  }else handoff.receipt(entries,total);
 }
 largeDesk.addEventListener('change',showSheet);

@@ -25,10 +25,28 @@
 <stop offset="1" stop-color="#ffbd69"/>
 </linearGradient>
 </defs>
-<g data-part="parent"><defs><clipPath id="${prefix}trim"><path d="M290 260H740V760H453V711H404Q378 710 365 675L356 627H290Z"/></clipPath></defs><g clip-path="url(#${prefix}trim)">
+<g data-part="parent"><defs>
+ <clipPath id="${prefix}writeGlass"><path d="M290 250H741V628H663L655 686Q651 711 603 711H421Q370 711 367 685L359 628H290Z"/></clipPath>
+ <linearGradient id="${prefix}writeCuff" x2="0" y2="1">
+  <stop stop-color="#ffdae1"/><stop offset=".58" stop-color="#ffccd6"/><stop offset="1" stop-color="#efa6ba"/>
+ </linearGradient>
+ <linearGradient id="${prefix}writeToe" x2=".3" y2="1">
+  <stop stop-color="#ffe0e5"/><stop offset="1" stop-color="#ffc1d0"/>
+ </linearGradient>
+ <radialGradient id="${prefix}writeShade">
+  <stop stop-color="#421626" stop-opacity=".42"/><stop offset="1" stop-color="#421626" stop-opacity="0"/>
+ </radialGradient>
+</defs>
+<g clip-path="url(#${prefix}writeGlass)">
+ <path fill="#f89fb5" d="M354 621H670V715H354Z"/>
 <image class="bc-night bc-doll" x="304" y="269" width="414" height="483" preserveAspectRatio="none" href="assets/bc.ee8dd39661f05e520a.webp"/>
 <image class="bc-morning bc-doll" x="306" y="272" width="411" height="480" preserveAspectRatio="none" data-day-src="assets/bc.c819f9278351624392.webp"/>
-</g><path d="M354 624L355 644M371 692Q381 714 417 713H461" stroke="#390e28" stroke-width="7" fill="none"/><g data-part="features">
+</g>
+<g stroke="#380e2b" stroke-linecap="round" stroke-linejoin="round" fill="none">
+ <path fill="#f89fb5" stroke="none" d="M364 641L371 685Q374 706 399 706L392 698Q371 684 378 649Z"/>
+ <path d="M355 602L366 683Q369 711 415 711H601Q650 711 655 683L667 601" stroke-width="8.4"/>
+</g>
+<g data-part="features">
 <g data-part="smug" fill="#360d25" stroke="#360d25" stroke-linecap="round" stroke-linejoin="round">
 <g data-part="arches" fill="none" stroke-width="10.5"><path d="M438 501l29 15M586 501l-29 15"/></g>
 <g data-part="glance">
@@ -54,13 +72,26 @@
 </g>
 </g>
 </g>
+<g data-part="edgePaper" stroke-linecap="round">
+<path d="M425 724Q442 722 463 725L450 743Q435 749 411 754Z" fill="#f9edd4"/>
+<path d="M406 761L425 723Q443 722 462 724" stroke="#673735" stroke-width="2.2" fill="none"/>
+</g>
 <g fill="none" stroke="#6b3843" stroke-width="4.7" stroke-linecap="round" stroke-linejoin="round">
  <path data-part="scribble" d="M450 754 Q455 749 457 746 C461 737 464 739 461 746 Q456 756 462 754 Q466 754 470 748 Q472 746 470 752 Q470 756 477 749 C485 741 479 752 482 753 Q485 754 490 748 Q493 746 492 752 T501 751 Q506 748 512 751"/>
  <path class="bc-scribble2" d="M456 766q14-4 23-1t18-1m9 1 12-1m13-12 6 5 12-13"/>
 </g>
-<g data-part="arm" stroke="#390e28" stroke-width="7.4" stroke-linecap="round" stroke-linejoin="round">
-<path data-part="sleeve" fill="url(#${prefix}mitt)"/>
-<path data-part="shadowLine" stroke="#eea9b8" stroke-width="6" fill="none"/>
+<ellipse cx="620" cy="748" rx="62" ry="11" fill="url(#${prefix}writeShade)"/>
+<g data-part="writeRest" stroke-linecap="round" stroke-linejoin="round">
+ <path fill="url(#${prefix}writeCuff)" d="M662 631C685 666 685 704 654 727C638 739 604 752 587 743C573 736 576 716 591 708C602 702 616 704 628 696Q641 687 646 676Q651 666 655 639Z"/>
+ <path fill="#e698b0" opacity=".68" d="M671 659C690 713 632 741 595 740Q583 739 581 729C604 741 671 709 671 659Z"/>
+ <path d="M662 633C685 666 685 704 654 727C638 739 604 752 587 743C573 736 576 716 591 708C602 702 616 704 628 696Q641 687 646 676" fill="none" stroke="#380e2b" stroke-width="7.6"/>
+ <path d="M590 724Q595 715 611 714" fill="none" stroke="#fff2e8" stroke-width="5" opacity=".85"/>
+</g>
+<ellipse data-part="pawShade" cx="395" cy="735" rx="57" ry="14" fill="url(#${prefix}writeShade)"/>
+<g data-part="arm" stroke="#380e2b" stroke-width="7.6" stroke-linecap="round" stroke-linejoin="round">
+<path data-part="sleeve" fill="url(#${prefix}writeCuff)" stroke="none"/>
+<path data-part="shadowLine" fill="#e698b0" opacity=".66" stroke="none"/>
+<path data-part="armEdge" fill="none"/>
 </g>
 <g data-part="scribe">
 <g data-part="twirl" opacity="0" fill="none" stroke-linecap="round" stroke="#ffde99" stroke-width="4"><path d="M-94-24 A97 97 0 0 1 -34-91M92 26 A96 96 0 0 1 49 83"/><path stroke="#fff9cc" stroke-width="2.5" d="M-87-55Q-79-71-59-84M95 41Q86 64 66 78"/></g>
@@ -74,8 +105,8 @@
  <path fill="url(#${prefix}gold)" d="M0-202Q4-186 19-185Q3-179 0-164Q-4-180-19-185Q-4-186 0-202Z" stroke-width="5"/>
 </g>
 <g data-part="fingers" stroke-linecap="round" stroke-linejoin="round">
- <path d="M-25 1C-20-15-1-19 10-13C24-6 17 12 2 16Q-10 20-24 13" fill="url(#${prefix}mitt)" stroke="#390e28" stroke-width="6.5"/>
- <path d="M-12-4Q-7-9 1-9" stroke="#fff2e8" fill="none" stroke-width="5"/>
+ <path d="M-27-4C-16-20 9-26 18-14C31 3 11 22-16 18Q-20 18-22 17" fill="url(#${prefix}writeToe)" stroke="#380e2b" stroke-width="6.4"/>
+ <path d="M-12-6Q-5-11 3-11" stroke="#fff2e8" fill="none" stroke-width="4.8" opacity=".85"/>
 </g>
 </g>
 <defs>
@@ -84,10 +115,14 @@
 <stop offset=".5" stop-color="#d5e7bf"/>
 <stop offset="1" stop-color="#98b184"/>
 </linearGradient>
-<linearGradient id="${prefix}taroSleeve" x1="0" y1="0" x2=".42" y2="1">
-<stop stop-color="#fff3ff"/>
-<stop offset=".55" stop-color="#e7ceee"/>
-<stop offset="1" stop-color="#b999c0"/>
+<linearGradient id="${prefix}taroSleeve" x1="0" y1="0" x2=".13" y2="1">
+ <stop stop-color="#f6e6f7"/><stop offset=".55" stop-color="#e8d0ef"/><stop offset="1" stop-color="#c59acb"/>
+</linearGradient>
+<linearGradient id="${prefix}taroSleeveTea" x2="0" y2="1">
+ <stop stop-color="#d6b6db" stop-opacity="0"/><stop offset=".32" stop-color="#d6b6db"/><stop offset="1" stop-color="#d7b7dd"/>
+</linearGradient>
+<linearGradient id="${prefix}taroSleeveSide" x2="0" y2="1">
+ <stop stop-color="#c69ecc" stop-opacity="0"/><stop offset=".32" stop-color="#c9a3ce"/><stop offset="1" stop-color="#d0a7d5"/>
 </linearGradient>
 <radialGradient id="${prefix}truffle" cx=".34" cy=".25" r=".72">
 <stop stop-color="#c48a70"/>
@@ -100,17 +135,36 @@
 </linearGradient>
 </defs>
 <g data-part="crumbs" stroke="#753e2e" stroke-width="2.8" fill="#ffce83" opacity="0"><path d="M74 767l9-13 13 8-5 9Z"/><circle cx="113" cy="768" r="6"/><circle cx="65" cy="752" r="4"/><path d="M122 749l5-8 9 8-7 6Z"/></g>
+<defs>
+ <linearGradient id="${prefix}teaBase" x2="0" y2="1">
+  <stop stop-color="#cbdcb6" stop-opacity="0"/><stop offset=".29" stop-color="#c4daab"/><stop offset=".81" stop-color="#a8c18c"/><stop offset="1" stop-color="#99b37f"/>
+ </linearGradient>
+ <linearGradient id="${prefix}teaPaw" x1=".24" y1=".23" x2=".5" y2=".92">
+  <stop stop-color="#dcebc7"/><stop offset=".44" stop-color="#c3daab"/><stop offset="1" stop-color="#a0bc8c"/>
+ </linearGradient>
+ <clipPath id="${prefix}cleanCorners"><path d="M0 0H221V202H157V225L140 230L136 236Q110 245 85 236L82 230L65 225V202H0Z"/></clipPath>
+</defs>
 <g data-part="kids">
 <g data-part="matcha" transform="translate(210 778)">
 <ellipse class="bc-shade" cy="-4" rx="76" ry="10" fill="#361421" opacity=".30"/>
 <g class="bc-junior">
 <g transform="scale(.876) translate(-110.5 -254)">
-<g data-part="legs" fill="url(#${prefix}mintSleeve)" stroke="#3b142e" stroke-linejoin="round" stroke-width="4.7">
-<path data-part="legL"/>
-<path data-part="legR"/>
-</g>
+<g fill="#361421"><ellipse data-part="contactL" rx="22" ry="4"/><ellipse data-part="contactR" rx="22" ry="4"/></g>
+<g id="${prefix}feet" data-part="legs"><g data-part="shoeL"><g transform="scale(1 1)">
+ <path data-part="legL" fill="url(#${prefix}teaPaw)" stroke="#381329" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+ <path data-part="padL" fill="#98b184" opacity=".72"/>
+ <path data-part="shineL" fill="none" stroke="#f4f7e3" opacity=".65" stroke-width="3.4" stroke-linecap="round"/>
+</g></g><g data-part="shoeR"><g transform="scale(-1 1)">
+ <path data-part="legR" fill="url(#${prefix}teaPaw)" stroke="#381329" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+ <path data-part="padR" fill="#98b184" opacity=".72"/>
+ <path data-part="shineR" fill="none" stroke="#f4f7e3" opacity=".65" stroke-width="3.4" stroke-linecap="round"/>
+</g></g></g>
 <g data-part="lift">
-<image class="bc-body" x="0" y="0" width="221" height="262" href="assets/bc.3830b58dbdd3e9c6ed.png"/>
+<path fill="#e2ecd5" d="M40 201L43 226C44 254 177 254 178 226L181 201Z"/>
+<image class="bc-body" x="0" y="0" width="221" height="262" clip-path="url(#${prefix}cleanCorners)" href="assets/bc.3830b58dbdd3e9c6ed.png"/>
+<path fill="url(#${prefix}teaBase)" fill-rule="evenodd" d="M46 185L49 225C51 248 170 248 172 225L175 185Z M87 192L79 201Q65 204 68 216Q69 226 84 228L86 235Q110 244 135 235L137 228Q155 226 154 215Q154 205 143 201L136 192Z"/>
+<path d="M49 197L52 224Q52 228 57 230" stroke="#f4f7e3" opacity=".45" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path d="M39 193L43 226C44 254 177 254 178 226L182 193" fill="none" stroke="#381329" stroke-width="5" stroke-linecap="round"/>
 <g data-part="serious" opacity="0"><image width="221" height="262" href="assets/bc.243271b9d4733baa57.png"/><path d="M62 118Q74 128 92 129M129 129Q146 128 159 118M101 159Q110 154 120 159" stroke="#39152c" fill="none" stroke-width="6" stroke-linecap="round"/><path fill="#b6edff" stroke="#4e394a" stroke-width="2.6" d="M177 111q-16 23-1 23t1-23Z"/></g>
 <g data-part="dusting" stroke="#40172d" stroke-width="4.1" stroke-linecap="round" stroke-linejoin="round">
 <defs>
@@ -131,10 +185,20 @@
 </linearGradient>
 </defs>
 <ellipse data-part="dustShadow" stroke="none" fill="#542730" opacity="0" cx="0" cy="0" rx="32" ry="5"/>
-<path data-part="dustArm" fill="url(#${prefix}mintSleeve)" d="M52 173Q35 176 22 165Q6 160 3 178Q1 195 21 199Q40 206 52 195"/>
+<defs>
+ <linearGradient id="${prefix}mintSleeveCup" x1="0" y1=".5" x2="1" y2=".5">
+  <stop stop-color="#c4daab" stop-opacity="0"/><stop offset=".18" stop-color="#c4daab"/><stop offset=".58" stop-color="#bfd6a6"/><stop offset=".88" stop-color="#acc897"/><stop offset="1" stop-color="#abc794" stop-opacity="0"/>
+ </linearGradient>
+</defs>
+<path fill="url(#${prefix}mintSleeveCup)" stroke="none" d="M123 167Q132 166 147 166Q159 171 173 166L172 191Q167 201 155 203L142 201 129 191Z"/>
+<g data-part="restPaw" stroke="#381329" stroke-width="4.3">
+ <path fill="url(#${prefix}mintSleeve)" d="M183 176C194 190 181 204 167 203C153 203 137 195 138 184C139 176 146 173 152 177Q157 174 161 178Q165 182 170 180"/>
+ <path fill="#98b184" opacity=".54" stroke="none" d="M141 185C146 201 178 210 185 184Q178 196 165 195Q149 194 141 185"/>
+ <path fill="none" stroke="#f4f7e3" stroke-width="3.5" d="M144 185q1-4 5-4"/>
+</g>
 <g data-part="grip" transform="translate(15 180)">
  <g data-part="duster" transform="rotate(-31)">
-  <rect x="-6" y="-46" width="12" height="68" rx="6" fill="url(#${prefix}stick9)"/>
+  <rect x="-6" y="-46" width="12" height="56" rx="6" fill="url(#${prefix}stick9)"/>
   <path d="M1-36v17" fill="none" stroke="#ffd597" stroke-width="2.9"/>
   <g transform="translate(0 -42)">
 <g data-part="softTip">
@@ -148,33 +212,22 @@
   <path fill="#8c4651" d="M-12-45H12L8-33H-8Z"/>
   <rect x="-13" y="-47" width="26" height="8" rx="3" fill="url(#${prefix}gold)" stroke-width="3.2"/>
  </g>
- <path fill="url(#${prefix}mintSleeve)" d="M12-10C4-19-12-18-15-8Q-22 10-8 15Q8 21 15 6Q18 0 12-4"/>
- <path d="M-10-3Q-9-9-3-9" stroke="#fff8e4" stroke-width="3.5" fill="none"/>
+</g>
+<g stroke="#381329" stroke-width="4.3">
+ <path data-part="dustArm" fill="url(#${prefix}mintSleeve)"/>
+ <g data-part="dustFold">
+  <path fill="#98b184" stroke="none" opacity=".56" d="M-13 3C-10 13 1 15 12 11Q3 11-1 9Q-9 9-13 3"/>
+  <path fill="none" stroke="#f4f7e3" stroke-width="3.5" d="M-10-4Q-9-9-4-9"/>
+  <path d="M8-13Q3-10 5-5" fill="none" stroke-width="3.4"/>
+ </g>
 </g>
 </g>
 <image class="bc-eyeL" x="65" y="131" width="27" height="27" preserveAspectRatio="none" href="data:image/webp;base64,UklGRuICAABXRUJQVlA4WAoAAAAQAAAAGgAAGgAAQUxQSEEAAAABDzD/ERGCVSTJToYs40l50p41pCCBz8yQQUJE/4MlAxtaA52R3sSgLJpdmxaX2vzftLgWza5B6U10RloD2MCSAQBWUDggegIAAFAPAJ0BKhsAGwA+FQiDQSEFAQAEAFEtABOmUI4G8r/E3kz9wu4H7HVZrbAd6BgAHSdeTpcxKyr+IGiM/pP5EZZB8y/sX5Y6jTxxcT3nL/4HmP+Y/+L7gX8X/nX9z/on7Y8Zh+gAcUZOuI+R6uRpemLC4rCDmw9gJbPkVvIw9qV9br+AAP7jTQGTaYFHnBvowTtuSvv/9iEEJV6f0mlf283JJhoU8S+PpWJ7/oeHCkPLIBf/879WwWj5NuBEDHcBX/2frD3xAgeLNKeoOd1916nE0HjANeuMX+RX5Ff/fqRpO/eERwipsDVEM7jNPxPyy3UxLjhfIGv86qsrN/GjBUsNjL/qNctXgCvcRclLM2cViuNT//5jNVCWOMCvt++LI1NmJ+cds7EG86Sgf0jtxj4LU59uQfv+HMDLumeJ3cTly3fB1xAeHWRGuDkwh/krT+kmrRsc3f9pp1CUMTNuEPpKpsj7hJNQxv/7nPaeI9KRDK1/0BnI7R+2bGga8Mr3jxLAXtVzkvtvlHVz82senb+KHErl2eRcX4WerKXK8BRdcSFAgITj7ST8bn8PzwpkTStbembQB+7pkCIXXuGt8U/sLbZvyeKs9n6vPzjZqr6Mq0/2rwkAnzf+E63cR0+v3GG/wf/FLY81oZIG9Hllj1Qnecly/2g3wvgxlAvdxxLi3BtXeOf7DRWfLdMZixACXHHp/6zM/X/0ubZQn553m+0s5tMhSPUCVhFrOSjkpR3n/obE3puTS/JfPkBXrUPbu9M/wYlOR67l3+3ArpGHMUtSl7+IaQFdBYeieCbsCVV+v7I3Nl1CAL0VzPP5RYv9BqZgXLnOWdEAAAA="/>
 <image class="bc-eyeR" x="130" y="131" width="27" height="27" preserveAspectRatio="none" href="data:image/webp;base64,UklGRt4CAABXRUJQVlA4WAoAAAAQAAAAGgAAGgAAQUxQSEEAAAABDzD/ERGCVSTJToYs40l50p41pCCBz8yQQUJE/4MlAxtaA52R3sSgLJpdmxaX2vzftLgWza5B6U10RloD2MCSAQBWUDggdgIAANAOAJ0BKhsAGwA+FQiDQSEFAVUEAFEtQBOmUI6g8Y/GbkDNL+3j3AfrBvZnUgbyjWXK5n/E/h3+QGeu5KD+9flHqlP+e1GP+09Nb+38xn0R7AX8V/kf+D/L/+1ciB+oAen1BQrqT5ecdUP9lwkt4XecRCGPdaEZkqKjVNeaMwAA/vQvh/2MxBnSWiDCWmN8/9Djm4yR2zLRmJ9OKy0UI7RUNK8Swjf5u1x/gDCRZ/yQiflHHjlo7R6m9qs/EiFAbh+oSsBuix/ip0ZuIGVWBznln/mFN60ndsp5ndB20WSVbP/mbFoqKH+rst7f0YhaL6HCD/JUCoc9fav1mmDXChDq36wlQ/AGw4CacJDS/4X/zGaoRETARv98nIaH/5SB8/jdfGWWhdRPkLXfP3Ygz5a3f7/+OYK3nV/M4+kZqEvfzdUOHsro4m0fracjVKHLzRb/r4wLi7p/uh5kh3G5PXaw9rCpeVUPzjLFXxSV9xeRFpymKdS6oOKQZAWbscdqBdhdUEvyG0rv8sFWT+dhqVNB1w5JyVTF+p4/W2N9xO66oFF/31f5JB3x2OmZlw/4dTve8lifktb/OWXeOoYIiBiPsDPvg1Xcj3H/9iwa9JyJJK+f9sHDD73+SO+zGYCoEOof/OMdE0apDGkXy/lK0m4bf/Fg0f1lofwfzsa/GnPyE7wBaazyRA71schki1Z0Cuqhf7WSRcZogUM5odnd3Pi2CHCA2yTf+n8CMyUffHzQPEfXWOpuf8q7CSTPqziPY7P3kvUz781PDti7WB917XQRLyPv1yxv9iWcPobNWdyfa7XOzh1d/lLl5/ZjfYi6doKXbsgAAA=="/>
 <path class="bc-lids" fill="none" stroke="#3c1632" stroke-linecap="round" stroke-width="4.25" opacity="0" d="M69 145q9 9 18 0m47 0q9 9 18 0"/>
 </g>
-<g data-part="shoeL">
-<image x="-29" y="-48" width="58" height="50" href="assets/bc.20b9bf99e32e02dbb0.png"/>
-<g opacity="0" stroke-linejoin="round" stroke-linecap="round" transform="scale(1 1)">
-<path d="M-9-31Q-21-30-23-16Q-27-6-16-3Q-4 0 10-3Q18-4 17-14Q16-29 8-32" fill="url(#${prefix}mintSleeve)" stroke="#3a142d" stroke-width="4.6"/>
-<path d="M-17-15Q-16-22-11-23" fill="none" stroke="#fcf9e8" stroke-width="3.5"/>
-<path d="M-16-7Q-7-4 10-8" stroke="#96b180" stroke-width="4"/>
-</g>
-</g>
-<g data-part="shoeR">
-<image x="-29" y="-48" width="58" height="50" href="assets/bc.98b7f9b36471774d42.png"/>
-<g opacity="0" stroke-linejoin="round" stroke-linecap="round" transform="scale(-1 1)">
-<path d="M-9-31Q-21-30-23-16Q-27-6-16-3Q-4 0 10-3Q18-4 17-14Q16-29 8-32" fill="url(#${prefix}mintSleeve)" stroke="#3a142d" stroke-width="4.6"/>
-<path d="M-17-15Q-16-22-11-23" fill="none" stroke="#fcf9e8" stroke-width="3.5"/>
-<path d="M-16-7Q-7-4 10-8" stroke="#96b180" stroke-width="4"/>
-</g>
-</g>
-</g>
-</g>
-</g>
+<g data-part="toes"><use href="#${prefix}feet"/></g>
+</g></g></g>
 <g stroke-linejoin="round">
 <g data-part="cleanShine" fill="#fff1bd" stroke="#9d5e45" stroke-width="1.6" opacity="0">
 <path d="M0-15Q2-2 11 0Q2 1 0 15Q-2 1-11 0Q-2-2 0-15Z"/>
@@ -183,11 +236,31 @@
 </g>
 <g data-part="taro" transform="translate(818 778)">
 <ellipse class="bc-shade" cy="-4" rx="76" ry="10" fill="#361421" opacity=".30"/>
+<defs>
+ <clipPath id="${prefix}plumPlate"><path d="M0 0H221V204H155Q163 224 140 225L135 236Q110 242 86 236L81 226Q62 224 68 204H0Z"/></clipPath>
+ <linearGradient id="${prefix}plumTea" x2="0" y2="1">
+  <stop stop-color="#d6b6db"/><stop offset="1" stop-color="#bd93c7"/>
+ </linearGradient>
+ <linearGradient id="${prefix}plumFoot" x1=".4" y1="0" x2=".6" y2="1">
+  <stop stop-color="#f6e6f7"/><stop offset=".5" stop-color="#e5c9eb"/><stop offset="1" stop-color="#c59acb"/>
+ </linearGradient>
+</defs>
+<g data-part="heelShade" fill="#361421" opacity=".24" transform="scale(.876) translate(-110.5 -254)">
+ <ellipse cx="52" cy="252.8" rx="18" ry="3.2"/><ellipse cx="169" cy="252.8" rx="18" ry="3.2"/>
+</g>
 <g class="bc-junior">
 <g transform="scale(.876) translate(-110.5 -254)">
-<image class="bc-body" x="12" y="9" width="197" height="246" preserveAspectRatio="none" href="assets/bc.88b1a45460570d7563.webp"/>
+<path fill="#ead6e8" d="M39 198L43 227C46 253 175 253 178 227L182 198Z"/>
+<path fill="url(#${prefix}plumTea)" d="M46 199L50 225C51 244 170 244 171 225L175 199Z"/>
+<image class="bc-body" clip-path="url(#${prefix}plumPlate)" x="12" y="9" width="197" height="246" preserveAspectRatio="none" href="assets/bc.88b1a45460570d7563.webp"/>
+<path d="M38.5 197L42.5 226C45 253 176 253 178.5 226L182.5 197" fill="none" stroke="#381329" stroke-width="4.8" stroke-linecap="round"/>
+<path d="M46 201L48 219" stroke="#f6e6f7" stroke-width="3" opacity=".63" fill="none" stroke-linecap="round"/>
+<g fill="none" stroke-linejoin="round" stroke-linecap="round">
+ <path fill="url(#${prefix}taroSleeveTea)" d="M49 167Q62 163 79 172L88 196Q74 203 54 207L45 191Z"/>
+ <path fill="url(#${prefix}taroSleeveSide)" d="M138 171Q154 163 175 173L175 202L165 207L138 202Z"/>
+</g>
 <g data-part="hug" stroke-linejoin="round" stroke-linecap="round" stroke="#3a162c" stroke-width="3.6">
- <path d="M60 183Q83 199 102 183L119 200Q87 218 62 206Z" fill="#937494" stroke="none" opacity=".44"/>
+ <path data-part="contact" stroke="none" fill="#6c4170" opacity=".28"/>
  <g data-part="bean" transform="translate(110 196) rotate(-6) scale(.965) translate(-110 -192)">
   <circle cx="85" cy="171" r="10.2" fill="#a36456"/>
 <circle cx="134" cy="171" r="10.2" fill="#a36456"/>
@@ -202,19 +275,35 @@
   <path d="M109.5 198v2q-2 4-4 1m4-1q1.5 4 4.5 1" fill="none" stroke-width="1.6"/>
   <path d="M90 195h4m31 0h4" stroke="#ffa397" stroke-width="4.2"/>
  </g>
- <g data-part="squeezeLeft">
-  <path d="M54 179C65 179 69 187 81 193C87 191 94 195 93 203C92 211 87 214 78 212Q55 208 50 194" fill="url(#${prefix}taroSleeve)"/>
-  <path d="M58 183Q67 185 71 189" stroke="#fff3ff" stroke-width="3"/>
+ <g data-part="squeezeLeft" stroke-width="4.2">
+  <path class="bc-paw" fill="url(#${prefix}taroSleeve)"/>
+  <path class="bc-shadePaw" fill="#b78dbf" stroke="none" opacity=".45"/>
+  <path class="bc-pawLight" stroke="#fff3ff" stroke-width="3.2" opacity=".9" fill="none"/>
  </g>
- <g data-part="squeezeRight">
-  <path d="M167 177Q158 176 148 188L138 193C133 191 125 195 126 203C127 213 134 215 144 211Q162 206 170 191" fill="url(#${prefix}taroSleeve)"/>
-  <path d="M161 182Q155 184 151 188" stroke="#fff3ff" stroke-width="3"/>
+ <g data-part="squeezeRight" stroke-width="4.2" transform="translate(220 0) scale(-1 1)">
+  <path class="bc-paw" fill="url(#${prefix}taroSleeve)"/>
+  <path class="bc-shadePaw" fill="#b78dbf" stroke="none" opacity=".45"/>
+  <path class="bc-pawLight" stroke="#fff3ff" stroke-width="3.2" opacity=".9" fill="none"/>
  </g>
 </g>
 <image class="bc-eyeL" x="65" y="131" width="27" height="27" preserveAspectRatio="none" href="data:image/webp;base64,UklGRrACAABXRUJQVlA4WAoAAAAQAAAAGgAAGgAAQUxQSEEAAAABDzD/ERGCVSTJToYs40l50p41pCCBz8yQQUJE/4MlAxtaA52R3sSgLJpdmxaX2vzftLgWza5B6U10RloD2MCSAQBWUDggSAIAADANAJ0BKhsAGwA+FQiDQSEFAVUEAFEoAnTKEdF+AJMA6VPygLtZ+Ycnr2zZgvpNz5f415YF6yflHqSmoi/zvopZ0nk3/X+4B/FP6H/bPy64zD9FA89F/9l9+uVFq0OtuARY/RBJSnvqU5kk06nf8G4GAAD+8NmJH3EG8FKbXX+aU+h//YhgiqumaU6WLz+lZxM11kfsqVt4WwW83yn5OgY/YcXfYu9P5n4d2Ew26nL82378d+BsY6NKpNurJO1FriLGJ+85xeYpf9OPieJAQlDXG3xk5KBPg7smZ7zGyhc3R7eKXzQ/4h6icOOSODLFru5Tf8CrGV6x9h7InUyDBRCvD/AwZCq3y98Qyr4Pz9Gq//G8gyb/0f9OwyqsRvGKx+XdeN39a57nosKb80k9sO35L6UyZc3CxMQBeb+z4CZv9TfmrFANEFxmSSCruTTUFDaaf6msQl5T7NI6sv4WjJmr3S7U6ZbFgDrVLXJn8kI04h8CsCjxBL5ISbVgkhfdhAZz8Gxd0l/Nmqu/o56OCon9J+J2DUWCirlh2zVNW2p6LnZ45AjlBuaPqBZs1NWX7y0H7Jm/Q8TP96EAJbK0hseFOUYUM2tkbtzzdsg8eDB9daPQ9fv/5lAy9Mch/hr/1ylyv9fjOBgH0eXKDH/mov5zO6YDOIcAArVlXfDbHT/APKeY+/4G1TQmg8b2siezXnHZ0n//YeNNtPmv5eV08FQ6vfvRlJpoePyGMR7y8R6dEJic/B3V+j6ja4NaTptZP/ZyBqoHAAAA"/>
 <image class="bc-eyeR" x="130" y="131" width="27" height="27" preserveAspectRatio="none" href="data:image/webp;base64,UklGRtQCAABXRUJQVlA4WAoAAAAQAAAAGgAAGgAAQUxQSEEAAAABDzD/ERGCVSTJToYs40l50p41pCCBz8yQQUJE/4MlAxtaA52R3sSgLJpdmxaX2vzftLgWza5B6U10RloD2MCSAQBWUDggbAIAALAMAJ0BKhsAGwA+FQiDQSEFAVUEAFEoAnTKEcDeS8PTu4EAN5M8kC5q1z3+G/C+cedFV8gDwBorf9vy8fm//W+4F/Ev51/dfy8/vfIS/qAHmxl1uaC0tymqcGyH2yF7c6QcBRHxpPNuYUJSDZkAAP72iuj+mBfvB4u2cbCPnu//4mSVeHFP+bfbVPXIMcWTcwO3iHa+Id0fze7Z8q+u9/6dIuf27drzNceV7HP3/13ubZtdcEb6uNRN9lmhZn9uOke2La+P7/TkD4ebyRi/nh/09Wne7eH1phAU1hqazCtcX5Ri/1fM3Yme1QgFJ1NhNHzPdyN/ClCE3Ci3jpzqYni7twX/gYMl1ovy2fvwxYPwA/+N5ButOSAv+FEySbRprPa+1KhA3nuIZFzqQ2PZM8RjFsqBBGxHXNTOjhCbf+5/X4iVF/1Z58Ba9/7/+GM0zmaMvXn8kDoOC5xstn2n55QRGI1dAU3XP7xlmr3v9c4GX3zxsqqMpD+TGYxs3iYsrVbjhCn1NTMNka17218khbfzPLTBYy/RmzxRboE7z/T3lM/656dcA3yLY+ihXqaGHn46EESmg1KCgM7n+tt/7YOFzqUXr/q/+3v/9oKtx8t4Sts7esPZX35OqHX2+GvWJ1QyqN08S/2av9MkPFiWY92O5df+ZZY0eDm1UsvwXa39bfvSR/sPek/Lb2QqnfphmcCy79JGXH1/zmPIGgLrggk9OdQ4Uu191L/Sn7RrkP7hDEkMQnpKXStVcH6/3+d29psbv3jEk/V0XdzFP+d7GSuPhP42YmrDylHDWv5iwt/0ybn8TaBpAWf5AlAA"/>
 <path class="bc-lids" fill="none" stroke="#3c1632" stroke-linecap="round" stroke-width="4.25" opacity="0" d="M69 145q9 9 18 0m47 0q9 9 18 0"/>
 </g>
+</g>
+<g data-part="soles" transform="scale(.876) translate(-110.5 -254)" stroke-linecap="round" stroke-linejoin="round">
+ <g data-part="bootL" transform="translate(0 0)">
+  <path class="bc-instep" fill="url(#${prefix}plumFoot)"/>
+  <path class="bc-soleTint" d="M37 233C38 240 47 249 54 247Q58 247 62 245Q57 245 55 240C50 231 43 226 37 233" fill="#b78dbf" opacity=".48"/>
+  <path class="bc-toe" d="M61 228C56 216 42 213 36 223C27 236 41 252 51 252C59 252 64 248 74 243" fill="none" stroke="#381329" stroke-width="4.6"/>
+  <path class="bc-toeLight" d="M41 226q3-5 9-4" fill="none" stroke="#fff3ff" stroke-width="3.3" opacity=".82"/>
+ </g>
+ <g data-part="bootR" transform="translate(221 0) scale(-1 1)">
+  <path class="bc-instep" fill="url(#${prefix}plumFoot)"/>
+  <path class="bc-soleTint" d="M37 233C38 240 47 249 54 247Q58 247 62 245Q57 245 55 240C50 231 43 226 37 233" fill="#b78dbf" opacity=".48"/>
+  <path class="bc-toe" d="M61 228C56 216 42 213 36 223C27 236 41 252 51 252C59 252 64 248 74 243" fill="none" stroke="#381329" stroke-width="4.6"/>
+  <path class="bc-toeLight" d="M41 226q3-5 9-4" fill="none" stroke="#fff3ff" stroke-width="3.3" opacity=".82"/>
+ </g>
 </g>
 </g>
 </g>
@@ -224,7 +313,7 @@
 <div class="bc-gleam">
 </div>
 </div>
-<div class="bc-nap">
+<template class="bc-handoff"><div class="bc-nap">
 <svg class="bc-ink-layer" viewBox="0 0 1024 1024" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <defs>
  <linearGradient data-part="resultbarrel" x1="0" y1="0" x2="1" y2="0">
@@ -250,10 +339,14 @@
 <stop offset=".5" stop-color="#d5e7bf"/>
 <stop offset="1" stop-color="#98b184"/>
 </linearGradient>
-<linearGradient id="${prefix}resulttaroSleeve" x1="0" y1="0" x2=".42" y2="1">
-<stop stop-color="#fff3ff"/>
-<stop offset=".55" stop-color="#e7ceee"/>
-<stop offset="1" stop-color="#b999c0"/>
+<linearGradient id="${prefix}resulttaroSleeve" x1="0" y1="0" x2=".13" y2="1">
+ <stop stop-color="#f6e6f7"/><stop offset=".55" stop-color="#e8d0ef"/><stop offset="1" stop-color="#c59acb"/>
+</linearGradient>
+<linearGradient id="${prefix}resulttaroSleeveTea" x2="0" y2="1">
+ <stop stop-color="#d6b6db" stop-opacity="0"/><stop offset=".32" stop-color="#d6b6db"/><stop offset="1" stop-color="#d7b7dd"/>
+</linearGradient>
+<linearGradient id="${prefix}resulttaroSleeveSide" x2="0" y2="1">
+ <stop stop-color="#c69ecc" stop-opacity="0"/><stop offset=".32" stop-color="#c9a3ce"/><stop offset="1" stop-color="#d0a7d5"/>
 </linearGradient>
 <radialGradient id="${prefix}resulttruffle" cx=".34" cy=".25" r=".72">
 <stop stop-color="#c48a70"/>
@@ -268,9 +361,34 @@
 <image class="bc-night" href="assets/bc.c581ee31f21b677444.webp" x="0" y="0" width="1024" height="1024" preserveAspectRatio="none"/>
 <image class="bc-morning" data-day-src="assets/bc.9fd1e801a45c4243d4.webp" x="0" y="0" width="1024" height="1024" preserveAspectRatio="none"/>
 <ellipse cx="513" cy="726" rx="182" ry="18" opacity=".42" fill="#5b2d25"/>
+<defs>
+ <clipPath id="${prefix}serveGlass"><path d="M290 250H741V628H663L655 686Q651 711 603 711H421Q370 711 367 685L359 628H290Z"/></clipPath>
+ <linearGradient id="${prefix}serveCuff" x2="0" y2="1">
+  <stop stop-color="#ffdae1"/><stop offset=".58" stop-color="#ffccd6"/><stop offset="1" stop-color="#efa6ba"/>
+ </linearGradient>
+ <linearGradient id="${prefix}serveToe" x2=".3" y2="1">
+  <stop stop-color="#ffe0e5"/><stop offset="1" stop-color="#ffc1d0"/>
+ </linearGradient>
+ <radialGradient id="${prefix}serveShade">
+  <stop stop-color="#421626" stop-opacity=".42"/><stop offset="1" stop-color="#421626" stop-opacity="0"/>
+ </radialGradient>
+</defs>
+<g clip-path="url(#${prefix}serveGlass)">
+ <path fill="#f89fb5" d="M354 621H670V715H354Z"/>
 <image class="bc-night" href="assets/bc.b73051889013f5f2ea.webp" x="300" y="262" width="425" height="500" preserveAspectRatio="none"/>
 <image class="bc-morning" data-day-src="assets/bc.4753bbc046bde19c95.webp" x="300" y="262" width="425" height="500" preserveAspectRatio="none"/>
-<g data-part="resultfeatures" class="bc-waiting">
+</g>
+<g stroke="#380e2b" stroke-linecap="round" stroke-linejoin="round" fill="none">
+ <path fill="#f89fb5" stroke="none" d="M364 641L371 685Q374 706 399 706L392 698Q371 684 378 649Z"/>
+ <path d="M355 602L366 683Q369 711 415 711H601Q650 711 655 683L667 601" stroke-width="8.4"/>
+</g>
+<ellipse cx="620" cy="748" rx="62" ry="11" fill="url(#${prefix}serveShade)"/>
+<g data-part="serveRest" stroke-linecap="round" stroke-linejoin="round">
+ <path fill="url(#${prefix}serveCuff)" d="M662 631C685 666 685 704 654 727C638 739 604 752 587 743C573 736 576 716 591 708C602 702 616 704 628 696Q641 687 646 676Q651 666 655 639Z"/>
+ <path fill="#e698b0" opacity=".68" d="M671 659C690 713 632 741 595 740Q583 739 581 729C604 741 671 709 671 659Z"/>
+ <path d="M662 633C685 666 685 704 654 727C638 739 604 752 587 743C573 736 576 716 591 708C602 702 616 704 628 696Q641 687 646 676" fill="none" stroke="#380e2b" stroke-width="7.6"/>
+ <path d="M590 724Q595 715 611 714" fill="none" stroke="#fff2e8" stroke-width="5" opacity=".85"/>
+</g><g data-part="resultfeatures" class="bc-waiting">
 <g data-part="resultbrows">
 <image class="bc-brow" x="425" y="498" width="31" height="18" preserveAspectRatio="none" href="data:image/webp;base64,UklGRsoCAABXRUJQVlA4WAoAAAAQAAAAHgAAEQAAQUxQSMMAAAABcJvtX5wArX+cwRramB2wlIzlEraSNs6Qozx2sIW0QDy43CAiFLhtoywH0TH8AmUhCRAqaaGsOgdUDLJCgNWNGsaAQUl+yBiXaliNizDznZO0tcu3ZU9gZwlh4MA2t2cwD0aCTIUqsN3rMDC9dDphLkZ3AqJsfGzbOsUTBcXfAJHIblvapk48+C8TrrRPmOQ0911wnYMZPrD8F+HT7eV/rfrZZC1R/FqVOBb8ftRsg1aMygCh+qC1FAwseLw/IKS8FQEAVlA4IOABAACQCwCdASofABIAPhUIg0EhBQFVBABRLGAWI+aHxhBFhXxnQd+u0qm5KL+m/iTqNfAr8oD0o/4zyrfO/+y9wb+Lfyj+0fkx++3KX/pyHbVbL8n8gQeTtv/H3BGOe932H4j+jhEWAAD+/b1GX/qf7Jvgu/3F/bzZv4h1aVJ2u19x9wqPZL3hRH4j2qn6WbFEGJf+4fIzWDFBIdojJPUJ9y9iTVR1jcsPdBmOCNy+l7/hLntcf7lP8/Xb4AiTUejtbrZoiVgFqeFTUIC+Ausf/69/FdQ3f/Kl+x0BeXh1iwED3pV1Jcqc4i3q355Jtm8UTpxgAa4827X/+qHHC/wXV77xcStzZ1gJ/M/4Q5z/VP/2kWnxDpJ9crRP/tsMP/pGv/0MsxZneBxnyJi/YiDSDYYi0d6AWDDkx52H/aC/vUYm+vp7ND6Es+T+kk3rClrXxrrHB4T6IrMHD0Vyqp959pvHF9/9dCWgP+vx/WT/a1vrhh6V12fenF0ILi42Qo7AGC8SwbX4VlbkciohNhFZTiXjMdJg79jwi/1QRTCMlc50jZ3Aiy0iPckfEjo79ilP/monKeYiacQZ4w4AexVWit1gVd/133D9c6ZM/5Q28M6sqYVszn1EzTdHO6xO/S+jAAA="/>
 <image class="bc-brow" x="566" y="498" width="30" height="18" preserveAspectRatio="none" href="data:image/webp;base64,UklGRtACAABXRUJQVlA4WAoAAAAQAAAAHQAAEQAAQUxQSMEAAAABcBoAQBQBFXUQqOoOWGHBq2L1dsCLh4OA8Zd/hIhQ2LZtUwWFu4dzBQhAEaAIVJG2c7SkLuiAFeVSLQ4lRZ/tgDWT2p4Bdg06qpSo2GzOOyLs4DQWiIzmuh3JDj05AdMl07FpyWqYaESkhJmHIGDNwtXLb7WJjsvGEf1y1wup1u1MBKsyDtWkF5OOxGUkyVniOih34goWqBaVuEnF1/o4l67Ib9QMgS97sirw1P4/UXdRPowjpxiUgioS5kC58AoAAFZQOCDoAQAAkAsAnQEqHgASAD4VBoJBIQYDAAQAUSxgE6ZQj5PQZ0Qlk/UBY8syr+JuSP/sH4zfsBrImRF/x3lr+eP9V7gH8b/lH9+/J/9/+4A9hP9Oyxg8/uFiSq8reRus/LPq/+SO4xnZQgAA/pw+Q7UWdPaYSRikEHGlrw476wEIvssfuq8MkycB/JZAjRa6/503QYEcEDZ/06P7BMb/KkRKPVG/+VTvX9zH66fP6ZsKUQcHLg+SwacC0rHrSsfqX74QoI5+8Runmh95x//uayWtm/oYYKdPQ+fssgXWIn2SF8PYgvG5i2Wc8qR6taJcX5v6hmDCbEPagT/8arkyL0UP/AH6H/k9O0o9b/hSXmoP/Vr/jpge3GceIKRb+xXrhhk/uqvjQxykzKhbDYOCNq8xpPqBbUn+SHpuT5ys1cQ/AdBvVR8CHVBbwC36caWWIBoBjgbbZi2i2DIAwonrt6YFiSNVu/sxqeO3v9/vCe0Rrknj99UB3cTYHdxl7dP7QT1ycwtOwvkWGiJX5ROj5dhMKwOaHP/8+/6n8MI7r3iBRSiJszKc4FWv0IZExYciPm7kaa9Vzu4R1lBWVeQwmq+jDefeeReu35U5dK12YdTxXOiOs28Ww+z3aZB6vZKuRueY5ynZH/1W7icYAAA="/>
@@ -299,19 +417,9 @@
 </linearGradient>
 </defs>
 <g class="bc-basepose" fill="none" stroke="#3d102b" stroke-width="8.5" stroke-linejoin="round" stroke-linecap="round">
- <path fill="url(#${prefix}resultteaSide)" d="M351 616L366 683Q369 705 393 706L428 710V652L384 626Z" stroke="none"/>
-  <path fill="#ffdfdf" opacity=".77" stroke="none" d="M368 614L375 675Q378 690 387 682L379 616Z"/>
-  <g fill="#754040" stroke="#5a2c35" stroke-width="4">
-<circle cx="394" cy="674" r="18"/>
-<circle cx="419" cy="690" r="17"/>
-</g>
-  <path stroke="#e3ad99" stroke-width="5" d="M385 669l5-5m19 23 4-5"/>
- <path d="M352 611L363 686Q365 702 384 706L432 711"/>
-
- <path class="bc-folded" d="M352 627Q319 686 363 725Q391 748 420 743Q443 731 424 710Q389 704 377 684" fill="url(#${prefix}resultmitt)"/>
-<g class="bc-present bc-proud">
-  <path fill="url(#${prefix}resultmitt)" d="M361 637Q321 636 281 587C257 555 255 530 274 521Q295 511 311 545Q331 577 354 582"/>
-  <path d="M315 607Q334 622 352 625" stroke="#f19cb3" stroke-width="8"/>
+ <g class="bc-present bc-proud">
+  <path fill="url(#${prefix}serveCuff)" stroke-width="7.6" d="M361 641C317 633 270 587 267 550C265 522 294 507 310 538C323 564 342 581 369 588"/>
+  <path d="M283 572Q303 609 349 629Q311 618 283 572" fill="#e698b0" stroke="none"/>
   <g class="bc-sheet" transform="rotate(-7 212 420)">
    <path fill="url(#${prefix}resultstock)" stroke-width="6.7" d="M93 286L105 292 118 285 132 292 146 285 160 292 174 285 188 292 202 285 216 292 230 285 244 292 258 285 272 292 286 285 300 292 313 286C307 360 310 446 304 544L291 538 278 545 264 538 250 545 236 538 222 545 208 538 194 545 180 538 166 545 152 538 138 545 124 538 110 545 96 538 83 544Q97 409 93 286Z"/>
    <g stroke="none" text-anchor="middle" fill="#552337" font-family="nunito,system-ui" font-weight="850">
@@ -324,8 +432,8 @@
    <path d="M113 337H290 M108 483H274" stroke-width="2.5" stroke-dasharray="5 7" stroke="#a78071"/>
    <path class="bc-stamp" d="M238 504l14 13 29-34" stroke="#c63863" stroke-width="9"/>
   </g>
-  <path fill="url(#${prefix}resultmitt)" stroke-width="7" d="M320 552Q321 527 301 514Q280 496 268 511Q253 528 277 545Q293 558 307 558"/>
-  <path d="M273 519q3-8 13-5" stroke="#fff1eb" stroke-width="5"/>
+  <path fill="url(#${prefix}resultmitt)" stroke-width="7" d="M319 551C314 517 282 495 268 512C252 532 281 554 304 558"/>
+  <path d="M274 521q2-6 11-5" stroke="#fff1eb" stroke-width="5"/>
  </g>
 </g>
 <g class="bc-readybaby">
@@ -356,10 +464,20 @@
 </linearGradient>
 </defs>
 <ellipse data-part="resultdustShadow" stroke="none" fill="#542730" opacity="0" cx="0" cy="0" rx="32" ry="5"/>
-<path data-part="resultdustArm" fill="url(#${prefix}resultmintSleeve)" d="M52 173Q35 176 22 165Q6 160 3 178Q1 195 21 199Q40 206 52 195"/>
+<defs>
+ <linearGradient id="${prefix}resultmintSleeveCup" x1="0" y1=".5" x2="1" y2=".5">
+  <stop stop-color="#c4daab" stop-opacity="0"/><stop offset=".18" stop-color="#c4daab"/><stop offset=".58" stop-color="#bfd6a6"/><stop offset=".88" stop-color="#acc897"/><stop offset="1" stop-color="#abc794" stop-opacity="0"/>
+ </linearGradient>
+</defs>
+<path fill="url(#${prefix}resultmintSleeveCup)" stroke="none" d="M123 167Q132 166 147 166Q159 171 173 166L172 191Q167 201 155 203L142 201 129 191Z"/>
+<g data-part="resultrestPaw" stroke="#381329" stroke-width="4.3">
+ <path fill="url(#${prefix}resultmintSleeve)" d="M183 176C194 190 181 204 167 203C153 203 137 195 138 184C139 176 146 173 152 177Q157 174 161 178Q165 182 170 180"/>
+ <path fill="#98b184" opacity=".54" stroke="none" d="M141 185C146 201 178 210 185 184Q178 196 165 195Q149 194 141 185"/>
+ <path fill="none" stroke="#f4f7e3" stroke-width="3.5" d="M144 185q1-4 5-4"/>
+</g>
 <g class="bc-mitten" data-part="resultgrip" transform="translate(15 180)">
  <g class="bc-inhand" data-part="resultduster" transform="rotate(-31)">
-  <rect x="-6" y="-46" width="12" height="68" rx="6" fill="url(#${prefix}resultstick9)"/>
+  <rect x="-6" y="-46" width="12" height="56" rx="6" fill="url(#${prefix}resultstick9)"/>
   <path d="M1-36v17" fill="none" stroke="#ffd597" stroke-width="2.9"/>
   <g transform="translate(0 -42)">
 <g data-part="resultsoftTip">
@@ -373,8 +491,14 @@
   <path fill="#8c4651" d="M-12-45H12L8-33H-8Z"/>
   <rect x="-13" y="-47" width="26" height="8" rx="3" fill="url(#${prefix}resultgold)" stroke-width="3.2"/>
  </g>
- <path fill="url(#${prefix}resultmintSleeve)" d="M12-10C4-19-12-18-15-8Q-22 10-8 15Q8 21 15 6Q18 0 12-4"/>
- <path d="M-10-3Q-9-9-3-9" stroke="#fff8e4" stroke-width="3.5" fill="none"/>
+</g>
+<g stroke="#381329" stroke-width="4.3">
+ <path data-part="resultdustArm" fill="url(#${prefix}resultmintSleeve)"/>
+ <g data-part="resultdustFold">
+  <path fill="#98b184" stroke="none" opacity=".56" d="M-13 3C-10 13 1 15 12 11Q3 11-1 9Q-9 9-13 3"/>
+  <path fill="none" stroke="#f4f7e3" stroke-width="3.5" d="M-10-4Q-9-9-4-9"/>
+  <path d="M8-13Q3-10 5-5" fill="none" stroke-width="3.4"/>
+ </g>
 </g>
 </g>
 </g>
@@ -405,11 +529,31 @@
 </g>
 <g data-part="resulttaro" transform="translate(818 778)">
 <ellipse class="bc-shade" cy="-4" rx="76" ry="10" fill="#361421" opacity=".30"/>
+<defs>
+ <clipPath id="${prefix}resultplumPlate"><path d="M0 0H221V204H155Q163 224 140 225L135 236Q110 242 86 236L81 226Q62 224 68 204H0Z"/></clipPath>
+ <linearGradient id="${prefix}resultplumTea" x2="0" y2="1">
+  <stop stop-color="#d6b6db"/><stop offset="1" stop-color="#bd93c7"/>
+ </linearGradient>
+ <linearGradient id="${prefix}resultplumFoot" x1=".4" y1="0" x2=".6" y2="1">
+  <stop stop-color="#f6e6f7"/><stop offset=".5" stop-color="#e5c9eb"/><stop offset="1" stop-color="#c59acb"/>
+ </linearGradient>
+</defs>
+<g data-part="resultheelShade" fill="#361421" opacity=".24" transform="scale(.876) translate(-110.5 -254)">
+ <ellipse cx="52" cy="252.8" rx="18" ry="3.2"/><ellipse cx="169" cy="252.8" rx="18" ry="3.2"/>
+</g>
 <g class="bc-junior">
 <g transform="scale(.876) translate(-110.5 -254)">
-<image class="bc-body" x="12" y="9" width="197" height="246" preserveAspectRatio="none" href="assets/bc.88b1a45460570d7563.webp"/>
+<path fill="#ead6e8" d="M39 198L43 227C46 253 175 253 178 227L182 198Z"/>
+<path fill="url(#${prefix}resultplumTea)" d="M46 199L50 225C51 244 170 244 171 225L175 199Z"/>
+<image class="bc-body" clip-path="url(#${prefix}resultplumPlate)" x="12" y="9" width="197" height="246" preserveAspectRatio="none" href="assets/bc.88b1a45460570d7563.webp"/>
+<path d="M38.5 197L42.5 226C45 253 176 253 178.5 226L182.5 197" fill="none" stroke="#381329" stroke-width="4.8" stroke-linecap="round"/>
+<path d="M46 201L48 219" stroke="#f6e6f7" stroke-width="3" opacity=".63" fill="none" stroke-linecap="round"/>
+<g fill="none" stroke-linejoin="round" stroke-linecap="round">
+ <path fill="url(#${prefix}resulttaroSleeveTea)" d="M49 167Q62 163 79 172L88 196Q74 203 54 207L45 191Z"/>
+ <path fill="url(#${prefix}resulttaroSleeveSide)" d="M138 171Q154 163 175 173L175 202L165 207L138 202Z"/>
+</g>
 <g data-part="resulthug" stroke-linejoin="round" stroke-linecap="round" stroke="#3a162c" stroke-width="3.6">
- <path d="M60 183Q83 199 102 183L119 200Q87 218 62 206Z" fill="#937494" stroke="none" opacity=".44"/>
+ <path data-part="resultcontact" stroke="none" fill="#6c4170" opacity=".28"/>
  <g data-part="resultbean" transform="translate(110 196) rotate(-6) scale(.965) translate(-110 -192)">
   <circle cx="85" cy="171" r="10.2" fill="#a36456"/>
 <circle cx="134" cy="171" r="10.2" fill="#a36456"/>
@@ -424,13 +568,15 @@
   <path d="M109.5 198v2q-2 4-4 1m4-1q1.5 4 4.5 1" fill="none" stroke-width="1.6"/>
   <path d="M90 195h4m31 0h4" stroke="#ffa397" stroke-width="4.2"/>
  </g>
- <g data-part="resultsqueezeLeft">
-  <path d="M54 179C65 179 69 187 81 193C87 191 94 195 93 203C92 211 87 214 78 212Q55 208 50 194" fill="url(#${prefix}resulttaroSleeve)"/>
-  <path d="M58 183Q67 185 71 189" stroke="#fff3ff" stroke-width="3"/>
+ <g data-part="resultsqueezeLeft" stroke-width="4.2">
+  <path class="bc-paw" fill="url(#${prefix}resulttaroSleeve)"/>
+  <path class="bc-shadePaw" fill="#b78dbf" stroke="none" opacity=".45"/>
+  <path class="bc-pawLight" stroke="#fff3ff" stroke-width="3.2" opacity=".9" fill="none"/>
  </g>
- <g data-part="resultsqueezeRight">
-  <path d="M167 177Q158 176 148 188L138 193C133 191 125 195 126 203C127 213 134 215 144 211Q162 206 170 191" fill="url(#${prefix}resulttaroSleeve)"/>
-  <path d="M161 182Q155 184 151 188" stroke="#fff3ff" stroke-width="3"/>
+ <g data-part="resultsqueezeRight" stroke-width="4.2" transform="translate(220 0) scale(-1 1)">
+  <path class="bc-paw" fill="url(#${prefix}resulttaroSleeve)"/>
+  <path class="bc-shadePaw" fill="#b78dbf" stroke="none" opacity=".45"/>
+  <path class="bc-pawLight" stroke="#fff3ff" stroke-width="3.2" opacity=".9" fill="none"/>
  </g>
 </g>
 <image class="bc-eyeL" x="65" y="131" width="27" height="27" preserveAspectRatio="none" href="data:image/webp;base64,UklGRrACAABXRUJQVlA4WAoAAAAQAAAAGgAAGgAAQUxQSEEAAAABDzD/ERGCVSTJToYs40l50p41pCCBz8yQQUJE/4MlAxtaA52R3sSgLJpdmxaX2vzftLgWza5B6U10RloD2MCSAQBWUDggSAIAADANAJ0BKhsAGwA+FQiDQSEFAVUEAFEoAnTKEdF+AJMA6VPygLtZ+Ycnr2zZgvpNz5f415YF6yflHqSmoi/zvopZ0nk3/X+4B/FP6H/bPy64zD9FA89F/9l9+uVFq0OtuARY/RBJSnvqU5kk06nf8G4GAAD+8NmJH3EG8FKbXX+aU+h//YhgiqumaU6WLz+lZxM11kfsqVt4WwW83yn5OgY/YcXfYu9P5n4d2Ew26nL82378d+BsY6NKpNurJO1FriLGJ+85xeYpf9OPieJAQlDXG3xk5KBPg7smZ7zGyhc3R7eKXzQ/4h6icOOSODLFru5Tf8CrGV6x9h7InUyDBRCvD/AwZCq3y98Qyr4Pz9Gq//G8gyb/0f9OwyqsRvGKx+XdeN39a57nosKb80k9sO35L6UyZc3CxMQBeb+z4CZv9TfmrFANEFxmSSCruTTUFDaaf6msQl5T7NI6sv4WjJmr3S7U6ZbFgDrVLXJn8kI04h8CsCjxBL5ISbVgkhfdhAZz8Gxd0l/Nmqu/o56OCon9J+J2DUWCirlh2zVNW2p6LnZ45AjlBuaPqBZs1NWX7y0H7Jm/Q8TP96EAJbK0hseFOUYUM2tkbtzzdsg8eDB9daPQ9fv/5lAy9Mch/hr/1ylyv9fjOBgH0eXKDH/mov5zO6YDOIcAArVlXfDbHT/APKeY+/4G1TQmg8b2siezXnHZ0n//YeNNtPmv5eV08FQ6vfvRlJpoePyGMR7y8R6dEJic/B3V+j6ja4NaTptZP/ZyBqoHAAAA"/>
@@ -438,10 +584,24 @@
 <path class="bc-lids" fill="none" stroke="#3c1632" stroke-linecap="round" stroke-width="4.25" opacity="0" d="M69 145q9 9 18 0m47 0q9 9 18 0"/>
 </g>
 </g>
+<g data-part="resultsoles" transform="scale(.876) translate(-110.5 -254)" stroke-linecap="round" stroke-linejoin="round">
+ <g data-part="resultbootL" transform="translate(0 0)">
+  <path class="bc-instep" fill="url(#${prefix}resultplumFoot)"/>
+  <path class="bc-soleTint" d="M37 233C38 240 47 249 54 247Q58 247 62 245Q57 245 55 240C50 231 43 226 37 233" fill="#b78dbf" opacity=".48"/>
+  <path class="bc-toe" d="M61 228C56 216 42 213 36 223C27 236 41 252 51 252C59 252 64 248 74 243" fill="none" stroke="#381329" stroke-width="4.6"/>
+  <path class="bc-toeLight" d="M41 226q3-5 9-4" fill="none" stroke="#fff3ff" stroke-width="3.3" opacity=".82"/>
+ </g>
+ <g data-part="resultbootR" transform="translate(221 0) scale(-1 1)">
+  <path class="bc-instep" fill="url(#${prefix}resultplumFoot)"/>
+  <path class="bc-soleTint" d="M37 233C38 240 47 249 54 247Q58 247 62 245Q57 245 55 240C50 231 43 226 37 233" fill="#b78dbf" opacity=".48"/>
+  <path class="bc-toe" d="M61 228C56 216 42 213 36 223C27 236 41 252 51 252C59 252 64 248 74 243" fill="none" stroke="#381329" stroke-width="4.6"/>
+  <path class="bc-toeLight" d="M41 226q3-5 9-4" fill="none" stroke="#fff3ff" stroke-width="3.3" opacity=".82"/>
+ </g>
+</g>
 </g>
 </svg>
 </div>
-<div class="bc-valance" aria-hidden="true">
+</template><div class="bc-valance" aria-hidden="true">
 </div>
 <button type="button" class="bc-pause">
 </button>`;
@@ -472,12 +632,13 @@
           lids: find('lids'),
           grip: part('grip'),
           arm: part('dustArm'),
+          fold: part('dustFold'),
+          free: part('restPaw'),
           tip: part('softTip'),
           stick: part('duster'),
           shadow: part('dustShadow'),
-          hug: part('hug'),
-          left: part('squeezeLeft'),
-          right: part('squeezeRight'),
+          cuddle: id === 'taro' ? bindCuddle(base) : null,
+          seat: id === 'taro' ? seat(base) : null,
           eye: [find('eyeL'), find('eyeR')],
         };
       }),
@@ -517,12 +678,29 @@
       for (let i of beats) v = Math.min(v, 1 - 0.943 * pulse(t, i, i + 0.192, 0.083));
       return v;
     }
-    function rounds(c, t) {
+    function dustPaw(c,x,y) {
+      // Keep the shoulder on the cup. Flex the wrist around the brush pivot.
+      const angle=Math.atan2(184-y,52-x)*.66, u=Math.cos(angle), v=Math.sin(angle);
+      const pt=(i,j)=>`${x+i*u-j*v} ${y+i*v+j*u}`;
+      c.grip.setAttribute('transform',`translate(${x} ${y})`);
+      c.arm.setAttribute('d',`M51 175C39 178 ${pt(21,-7)} ${pt(15,-11)}
+        Q${pt(12,-14)} ${pt(8,-13)}
+        C${pt(-2,-21)} ${pt(-17,-15)} ${pt(-16,-1)}
+        C${pt(-17,11)} ${pt(-6,18)} ${pt(7,15)}
+        C${pt(18,12)} 39 206 52 196`);
+      c.fold.setAttribute('transform',`translate(${x} ${y}) rotate(${angle*180/pi})`);
+      c.free.setAttribute('transform',`rotate(${(y-180)*.15} 183 176)`);
+    }
+    function rounds(c, t, sway) {
       if (!c.shoes) {
         c.shine = part('cleanShine');
         const pick = part;
         c.shoes = [pick('shoeL'), pick('shoeR')];
         c.legs = [pick('legL'), pick('legR')];
+        c.pads = [pick('padL'),pick('padR')];
+        c.highlights = [pick('shineL'),pick('shineR')];
+        c.contacts = [pick('contactL'),pick('contactR')];
+        c.toes = pick('toes');
         c.lift = pick('lift');
         c.last = false;
       }
@@ -542,8 +720,8 @@
       const way = [
         [0, 210, 778],
         [1.68, 210, 778],
-        [2.94, 280, 733],
-        [4.4, 280, 733],
+        [2.94, 237, 733],
+        [4.4, 237, 733],
         [5.89, 202, 772],
         [6.9, 202, 772],
         [7.43, 210, 778],
@@ -558,42 +736,57 @@
       };
       const [px, py] = keys(way),
         depth = (778 - py) / 45;
-      const footing = (a, b, n) => {
-        let k = sat((t - a) / (b - a));
-        return Math.sin(k * pi * n) * pulse(t, a, b, 0.18);
-      };
-      const gait = footing(1.68, 2.94, 4) - footing(4.4, 5.89, 4),
-        step = Math.abs(gait);
+      // Place each foot on the counter in world space for its entire support phase.
+      // Share the approach with the pen roll so a simultaneous tap keeps both silhouettes clear.
+      c.approach = ease((px-210)/27);
+      const scale = 1-.118*depth, unit = scale*.876;
+      const stride = (a,b,n) => t<a || t>b ? null : [(t-a)/(b-a)*n,a,(b-a)/n,n],
+        walk = stride(1.68,2.94,5) || stride(4.4,5.89,5) || stride(6.9,7.43,2),
+        phase = walk ? walk[0] : 0,
+        lead = walk?.[1]===4.4 ? -1 : 1,
+        gait = lead*sin(pi*phase), step = gait*gait;
       const wipe = pulse(t, 2.75, 4.49, 0.36),
         finish = pulse(t, 5.71, 7.1, 0.38),
         lean =
           1.85 * (pulse(t, 1.62, 2.92, 0.29) - pulse(t, 4.4, 5.93, 0.34)) - 2.8 * wipe - 2 * finish;
       c.base.setAttribute('transform', `translate(${px} ${py}) scale(${1 - 0.118 * depth})`);
       move(c.shade, 0, 0, 0, 1 - 0.25 * rise, 0.94 - 0.19 * rise);
-      const lift = 32 * rise + 4 * step - 5 * squat;
-      move(c.lift, 0, -lift, lean + 1.7 * gait, 1 + 0.035 * squat, 1 - 0.05 * squat + 0.009 * rise);
-      for (let i = 0; i < 2; i++) {
-        const f = i ? 1 : -1,
-          stride = Math.max(0, gait * f),
-          fx = 110.5 + f * (56.5 - 28 * rise + 10 * gait),
-          fy = 255 - stride * 13,
-          angle = (f * 1 + gait * f * 13) * rise;
-        const sx = 1 - 0.04 * rise,
-          sy = 1 - 0.08 * rise;
-        const tuck = ease((rise - 0.18) / 0.52);
-        c.shoes[i].firstElementChild.style.opacity = 1 - tuck;
-        c.shoes[i].lastElementChild.style.opacity = tuck;
-        c.shoes[i].setAttribute(
-          'transform',
-          `translate(${fx} ${fy}) rotate(${angle} 0 -19) scale(${sx} ${sy})`,
-        );
-        let ax = 110.5 + f * 28,
-          top = 231 - lift;
-        c.legs[i].setAttribute(
-          'd',
-          `M${ax - 11} ${top} L${fx - 10} ${fy - 23} Q${fx} ${fy - 13} ${fx + 11} ${fy - 23} L${ax + 11} ${top}Z`,
-        );
-        c.legs[i].style.opacity = sat(3 * rise);
+      const lift = 23*rise + 1.6*step - 2*squat, tuck = ease((rise-.01)/.88);
+      move(c.lift,0,-lift,lean+sway+1.4*gait,1+.023*squat,1-.04*squat+.009*rise);
+      const turn = ease(tuck/.42), extend = ease((tuck-.36)/.64);
+      c.toes.style.display=tuck<.33?'':'none';
+      for (let i=0;i<2;i++) {
+        const f=i?1:-1;
+        let fx=110.5+f*(59-24*tuck),fy=254,air=0;
+        if(walk){
+          const [k,a,dt,n]=walk, first=f===lead?0:1,
+            beat=first+2*Math.floor((k-first)/2),
+            u=sat((k-beat-.065)/.87), mix=ease(u),
+            plant=(clock)=>{
+              const [x,y]=keys(way,a+dt*Math.min(n,Math.max(0,clock)));
+              return [x+f*35*.876*(1-.118*(778-y)/45),y];
+            },
+            start=plant(beat<=1?0:beat>=n?n:beat-.5),end=plant(beat<0?0:beat>=n-2?n:beat+1.5);
+          air=Math.sin(pi*u)**2;
+          fx=110.5+(start[0]+(end[0]-start[0])*mix-px)/unit;
+          fy=254+(start[1]+(end[1]-start[1])*mix-py)/unit-air*(n===2?4:8);
+        }
+        // A tapered toe merges with the seated cup. Unfold the same contour behind the rim.
+        const v=(a,b)=>a+(b-a)*tuck,
+          curl=(a,b,c)=>a+(b-a)*turn+(c-b)*extend,
+          root=(110.5+f*35-fx)*-f,
+          ankle=Math.min(-26,215-lift-fy);
+        c.shoes[i].setAttribute('transform',`translate(${fx} ${fy})`);
+        c.legs[i].setAttribute('d',`M${curl(5,-11,root-13)} ${curl(-31,-25,ankle)}
+          C${curl(-2,-15,root-13)} ${curl(-45,-25,ankle+9)} ${curl(-21,-19,-13)} ${curl(-44,-20,-26)} ${curl(-22,-20,-17)} ${curl(-27,-16,-20)}
+          C-24 ${v(-14,-16)} ${v(-15,-23)} -2 ${v(-5,-7)} -2
+          Q${v(3,21)} -2 ${curl(21,18,18)} ${curl(-12,-11,-13)}
+          Q${curl(21,18,root+10)} ${curl(-12,-15,-22)} ${curl(21,13,root+13)} ${curl(-12,-19,ankle)}`);
+        c.pads[i].setAttribute('d',`M${curl(-19,-16,-17)} ${curl(-26,-12,-10)} Q${v(-10,-4)} ${curl(-31,-14,-14)} ${v(2,12)} -9 Q${v(-13,-15)} ${v(1,-1)} ${curl(-19,-16,-17)} ${curl(-26,-12,-10)}`);
+        c.highlights[i].setAttribute('d',`M${curl(-15,-11,-10)} ${curl(-29,-14,-14)}q3 -4 8 -4`);
+        c.contacts[i].setAttribute('cx',fx+f*3);
+        c.contacts[i].setAttribute('cy',fy+air*8-1);
+        c.contacts[i].setAttribute('opacity',.30-.23*air);
         move(
           c.eye[i],
           (pulse(t, 1.3, 2.38, 0.27) - pulse(t, 2.45, 6.99, 0.37)) * 3,
@@ -615,37 +808,33 @@
         [4.07, 2, 161, -58, 5],
         [4.48, 9, 178, -18, -7],
         [5.58, 11, 179, -19, 0],
-        [5.99, 15, 204, -121, 8],
-        [6.35, 24, 191, -143, -6],
-        [6.66, 13, 207, -124, 4],
+        [5.99, 15, 204, -131, 5],
+        [6.35, 24, 191, -138, -6],
+        [6.66, 13, 207, -129, 5],
         [7.06, 13, 173, -27, -7],
         [7.48, 14, 170, -18, 0],
         [8.12, 15, 180, -31, 0],
       ]);
       const touch = pulse(t, 5.9, 6.86, 0.16),
         reach = 1 - 0.085 * touch;
-      c.grip.setAttribute('transform', `translate(${x} ${y + step * 2})`);
+      dustPaw(c,x,y+step*2);
       c.stick.setAttribute('transform', `rotate(${a + 3 * gait})`);
       c.tip.setAttribute('transform', `rotate(${b}) scale(${1 + 0.08 * touch} ${reach})`);
-      c.arm.setAttribute(
-        'd',
-        `M52 173Q36 ${y - 6} ${x + 7} ${y - 13}Q${x - 9} ${y - 16} ${x - 12} ${y - 2}Q${x - 14} ${y + 13} ${x + 6} ${y + 17}Q39 205 52 195`,
-      );
       c.shadow.setAttribute(
         'transform',
         `translate(${x + 42 * sin((a * pi) / 180) + 55 * reach * sin(((a + b) * pi) / 180)} ${253 + lift})`,
       );
       c.shadow.style.opacity = touch * 0.28;
       const gleam = pulse(t, 4.09, 4.97, 0.34) + pulse(t, 6.82, 7.6, 0.29),
-        [xx, yy] = t < 5 ? [161, 543] : [77, 761];
+        [xx, yy] = t < 5 ? [118, 543] : [77, 761];
       c.shine.style.opacity = gleam;
       c.shine.setAttribute(
         'transform',
         `translate(${xx} ${yy - gleam * 9}) scale(${0.41 + gleam * 0.56})`,
       );
     }
-    const sleeve = part('sleeve'),
-      cuff = part('shadowLine'),
+    const palmShadow = part('pawShade'), sleeve = part('sleeve'),
+      cuff = part('shadowLine'), edge = part('armEdge'),
       grip = part('scribe'),
       faceArt = part('smug'),
       glance = part('glance'),
@@ -657,13 +846,20 @@
     // Only this rig owns the pen pivot, including while Matcha is moving.
     function hold(x, y, angle, r, roll, tilt) {
       penResting = false;
-      const q = x - 16,
-        h = y + 29;
-      sleeve.setAttribute(
-        'd',
-        `M355 640 C319 685 346 ${h + 5} ${q} ${h} C${x + 29} ${h - 1} ${x + 32} ${y - 24} ${x + 3} ${y - 25} Q${x - 9} ${y - 25} ${x - 22} ${y - 17} Q380 ${y - 12} 373 666`,
-      );
-      cuff.setAttribute('d', `M350 678Q351 ${h - 7} ${q - 3} ${h - 10}`);
+      // Keep the upper arm tangent to the cup even when the pen is horizontal.
+      const reach = x-413, up = sat((694-y)/24), heel = y+34-5*up,
+        elbow = 338+up*4, arc = 363+reach*.27,
+        contour = `M360 634 C${elbow-4} ${671-up*13} ${elbow} ${heel-5} ${x-27} ${heel}
+          C${x-7} ${heel+2} ${x+6} ${y+22} ${x+8} ${y+4}
+          Q${x+8} ${y-11} ${x-7} ${y-12}
+          C${x-25+up*15} ${y-13} ${389+reach*.16+up*7} ${682-up*19} ${377+up*19} ${666-up*2}`;
+      sleeve.setAttribute('d',contour+` Q373 656 365 637 L360 634Z`);
+      edge.setAttribute('d',contour);
+      cuff.setAttribute('d',`M${345+up*4} ${679-up*15} Q${arc-12} ${heel-12} ${x-15} ${heel-9}
+        Q${arc-16} ${heel+6} ${345+up*4} ${679-up*15}`);
+      palmShadow.setAttribute('cx',393+reach*.56);
+      palmShadow.setAttribute('cy',735+Math.max(0,y-695)*.78);
+      palmShadow.setAttribute('opacity', .76-.61*up);
       grip.style.transform = `translate(${x}px,${y}px)`;
       const rad = (angle * pi) / 180,
         side = sin(rad),
@@ -674,7 +870,7 @@
         'transform',
         `rotate(${bearing}) scale(${1 - 0.1 * roll} ${length}) translate(0 ${r})`,
       );
-      fx.fingers.setAttribute('transform', `rotate(${tilt}) translate(${-roll * 2} ${roll * 2})`);
+      fx.fingers.setAttribute('transform', `rotate(${tilt*.65}) translate(${-roll} ${roll})`);
       fx.twirl.setAttribute('transform', `scale(.96 .54) rotate(${angle * 0.65})`);
       fx.twirl.style.opacity = 0.57 * roll;
     }
@@ -747,7 +943,60 @@
       if (!job) return v;
       return v < 1.6 ? v : v < 3.05 ? 1.61 : 7.37 + (v - 3.05) * 0.85;
     }
-    function act(t, tired, sleepy) {
+    function seat(base) {
+      const soles=[...base.querySelectorAll('.bc-toe')].map(el=>el.parentNode.children);
+      let last='';
+      return (lean,scale=1,rise=0)=>{
+        const pose=`${lean}/${scale}/${rise}`;
+        if(last===pose) return;
+        last=pose;
+        const a=Number(lean.toFixed(2))*pi/180, cos=Math.cos(a), dy=(243.326-254)*Number(scale.toFixed(4));
+        // Follow the rim at t=.31 and .69. Only the inner ankle moves, not the toe.
+        for(let i=0;i<2;i++) {
+          const turn=(i?-1:1)*sin(a),
+            x=110.5-36.285*cos-dy*turn,
+            y=254+Number(rise.toFixed(2))/.876-36.285*turn+dy*cos;
+          const [fill,tint,toe,shine]=soles[i], press=Math.max(0,-turn)*26+Math.min(1,Math.abs(turn)*12)*1.55;
+          const contour=`M61 ${228+press*.66}C56 ${216+press} 42 ${213+press} 36 ${223+press*.75}C27 ${236+press*.3} 41 252 51 252C59 252 64 ${Math.min(249,y+5)} ${x} ${y}`;
+          toe.setAttribute('d',contour);
+          fill.setAttribute('d',contour+`C${x-1} ${y-9} 68 ${225+press*.66} 61 ${228+press*.66}Z`);
+          tint.setAttribute('transform',`translate(0 ${press*.42})`);
+          shine.setAttribute('transform',`translate(0 ${press*.85})`);
+        }
+      };
+    }
+    function bindCuddle(root, prefix='') {
+      const pick = name => root.querySelector(`[data-part="${prefix}${name}"]`);
+      const bear=pick('bean'), shade=pick('contact');
+      const arms=['Left','Right'].map(name=>pick('squeeze'+name).children);
+      let last;
+      return (nap, squeeze=0, rock=0)=>{
+        const nest=nap*(1-squeeze), lift=3.6*nest+5.8*squeeze;
+        const pose=`${nest}/${squeeze}/${rock}`;
+        if(pose===last) return;
+        last=pose;
+        const x=110-2*nest+1.2*squeeze, y=197-lift+.7*rock,
+          twist=-5-2*nest+4*rock, a=twist*pi/180, k=.944;
+        bear.setAttribute('transform',`translate(${x} ${y}) rotate(${twist}) scale(${k}) translate(-109.5 -192)`);
+        shade.setAttribute('d',`M41 193Q${x} ${y+62} 179 193C174 218 153 ${y+22} ${x} ${y+31}Q47 218 41 193`);
+        for(let i=0;i<2;i++) {
+          const side=i?1:-1, [paw,under,gloss]=arms[i];
+          // Draw in a reflected local frame; the top arm cradles, the other supports.
+          const dx=side*(31-2*squeeze-1.2*nest), dy=i?12.4:13.6,
+            palm=x+k*(dx*Math.cos(a)-dy*sin(a)),
+            py=y+k*(dy*Math.cos(a)+dx*sin(a)),
+            px=i?220-palm:palm, bend=198-lift*.58+(i?-1:1)*rock;
+          const path=`M35 176C24 191 35 ${bend+7} 53 ${bend+12}
+            C67 ${bend+17} ${px+10} ${py+19} ${px+13} ${py+3}
+            C${px+15} ${py-8} ${px+6} ${py-15} ${px-6} ${py-12}
+            Q55 ${bend-6} 50 183`;
+          paw.setAttribute('d',path);
+          under.setAttribute('d',`M34 188Q37 ${bend+3} 54 ${bend+9}C67 ${bend+14} ${px+8} ${py+15} ${px+10} ${py+2}C${px+1} ${py+8} ${px-9} ${py-1} 60 ${bend+3}Q40 ${bend-2} 34 188`);
+          gloss.setAttribute('d',`M${px-7} ${py-5}q6-3 12 0`);
+        }
+      };
+    }
+    function act(t, tired, sleepy, blinkScale) {
       const [m, c] = stage.twins,
         v = t - workAt,
         spinning = t - spinAt,
@@ -763,16 +1012,12 @@
         const a = -18 + (tilt + 18) * chore;
         m.stick.setAttribute('transform', `rotate(${a})`);
         m.tip.setAttribute('transform', `rotate(${swipe * 6 * chore})`);
-        m.grip.setAttribute('transform', `translate(14 ${171 + (job === 1 ? 31 : -28) * chore})`);
-        m.arm.setAttribute(
-          'd',
-          `M52 173Q20 ${167 + (job === 1 ? 32 : -31) * chore} 9 ${162 + (job === 1 ? 31 : -28) * chore}q-18 15 2 30L52 196`,
-        );
-        move(m.child, 0, 0, (-3 + swipe * 2) * chore);
+        dustPaw(m,14,171 + (job === 1 ? 31 : -28)*chore);
+
         for (const eye of m.eye) move(eye, -3, job === 1 ? 3 : -3, 0, 1, 0.88);
         m.shine.style.opacity = pulse(v, 2.97, 3.64, 0.28);
         m.shine.setAttribute('transform', job === 1 ? 'translate(95 750)' : 'translate(92 558)');
-      } else move(m.child, 0, 0);
+      }
       if (!work && v > 4.6) {
         for (const eye of m.eye) eye.style.translate = `${xx * 3}px ${yy * 2}px`;
       } else for (const eye of m.eye) eye.style.translate = 'none';
@@ -800,17 +1045,17 @@
       const turn = flip - (Math.sin(2 * pi * flip) * 0.3) / (2 * pi),
         roll = pulse(a, 0.1, 2.15, 0.39),
         catchBeat = pulse(a, 1.78, 2.22, 0.18);
-      const resting = -37 + 10 * work,
+      const resting = -37,
         angular = resting + 720 * turn - 11 * pulse(a, 0, 0.63, 0.29) + 6 * catchBeat;
-      const pivot = 51 + 48 * pulse(a, 0.06, 2.14, 0.47),
+      const pivot = 61 + 38 * pulse(a, 0.06, 2.14, 0.47),
         travel = sin(4 * pi * turn) * roll;
-      const atRest = !lift && !work;
+      const atRest = !lift && !catchBeat && !roll;
       if (!inkPose && !(atRest && penResting)) {
-        const x = 450 + 51 * sin((resting * pi) / 180) - lift * 11 + travel * 5;
+        const x = 450 + 61 * sin((resting * pi) / 180) - lift * 11 + travel * 5 + 29 * lift * m.approach;
         const y =
-          742 -
-          51 * Math.cos((resting * pi) / 180) -
-          23 * lift +
+          752 -
+          61 * Math.cos((resting * pi) / 180) -
+          33 * lift +
           catchBeat * 5 +
           3 * roll * Math.cos(4 * pi * turn);
         hold(x, y, angular, pivot, roll, -4 * lift - 10 * travel + catchBeat * 10);
@@ -841,21 +1086,19 @@
       );
       const squeeze = pulse(cuddling, 0.05, 2.5, 0.48),
         bob = sin(cuddling * 6) * squeeze;
+      const snuggle = pulse(t%37.4,8.2,14.19,1.06) + pulse(t%37.4,30.93,35.77,1.05);
+      c.cuddle(snuggle,squeeze,bob);
+      const lean=7*squeeze+2*bob-4.6*tired*(1-squeeze),
+        squash=1-.025*squeeze-.033*tired*(1-squeeze), rise=-2*squeeze;
+      move(c.child,0,rise,lean,1,squash);
+      c.seat(lean,squash,rise);
       if (squeeze) {
-        move(
-          c.child,
-          0,
-          -2 * squeeze,
-          7 * squeeze + bob * 2 - 4.6 * tired * (1 - squeeze),
-          1,
-          1 - 0.025 * squeeze - 0.033 * tired * (1 - squeeze),
-        );
-        move(c.hug, 1, -13 * squeeze + bob * 2, 6 * bob);
-        move(c.left, 4 * squeeze, 0, -6 * squeeze);
-        move(c.right, -4 * squeeze, 0, 6 * squeeze);
         const lid = Math.max(squeeze, sleepy);
-        c.lids.style.opacity = lid;
-        for (const eye of c.eye) eye.style.opacity = 1 - lid;
+        c.lids.style.opacity = ease((lid-.51)/.34);
+        for (const eye of c.eye) {
+          move(eye,0,tired,0,1,Math.max(.075,blinkScale*(1-lid)));
+          eye.style.opacity=1-ease((lid-.33)/.35);
+        }
       }
       for (const eye of c.eye) eye.style.translate = `${xx * 3}px ${yy * 2}px`;
       const heart = pulse(cuddling, 0.45, 2.55, 0.36);
@@ -886,27 +1129,20 @@
       move(smile, 0, focus * 1.5, 0, 1 + content * 0.22, 1 + content * 0.24);
       laugh.style.opacity = 0;
       // Feet stay planted. Only one sibling has a big gesture at a time.
-      rounds(twins[0], jobTime(t));
+      const clock = jobTime(t), choreTime = t-workAt;
+      rounds(twins[0],clock,job ? (-3 + 2*sin((choreTime-1.58)*pi*2.65))*pulse(choreTime,1.14,3.56,.45) : 0);
       const tired = pulse(u, 8.1, 14.4, 1.18) + pulse(u, 30.82, 35.85, 1.18);
       const sleepy = pulse(u, 8.48, 13.8, 0.6) + pulse(u, 31.21, 35.43, 0.66);
       const c = twins[1];
       const closing = sleepy;
-      {
-        const snuggle = pulse(u, 8.2, 14.19, 1.06) + pulse(u, 30.93, 35.77, 1.05);
-        move(c.hug, -2.5 * snuggle, -6 * snuggle, -4 * snuggle);
-        move(c.left, 2 * snuggle, 0, -5 * snuggle);
-        move(c.right, -2 * snuggle, 0, 5 * snuggle);
-      }
       const blinkY = 0.06 + 0.94 * blink(t % 37.4, [4.98, 7.47, 18.61, 25.97, 29.36]);
-      const lean = -4.6 * tired;
-      move(c.child, 0, 0, lean, 1, 1 - 0.033 * tired);
       for (let j = 0; j < 2; j++) {
         const eye = c.eye[j];
         move(eye, 0, tired, 0, 1, Math.max(0.075, blinkY * (1 - closing)));
         eye.style.opacity = 1 - closing;
       }
       c.lids.style.opacity = closing;
-      act(t, tired, sleepy);
+      act(t, tired, sleepy, blinkY);
     }
     function writeInk(adding) {
       const len = mark.getTotalLength(),
@@ -916,7 +1152,7 @@
       tail.style.opacity = adding ? '0' : '1';
       function pose(x, y, angle) {
         const rad = ((-37 + angle) * pi) / 180;
-        hold(x + 51 * sin(rad), y - 51 * Math.cos(rad), -37 + angle, 51, 0, 0);
+        hold(x + 61 * sin(rad), y - 61 * Math.cos(rad), -37 + angle, 61, 0, 0);
       }
       function draw() {
         let u = Math.max(0, Math.min(1, ((elapsed - respondedAt) * 1000) / dur)),
@@ -927,14 +1163,14 @@
         const back = lift * lift * (3 - 2 * lift);
         pose(
           p.x + (450 - p.x) * back,
-          p.y + (742 - p.y) * back - Math.sin(Math.PI * lift) * 9,
+          p.y + (752 - p.y) * back - Math.sin(Math.PI * lift) * 9,
           Math.sin(s * 29) * 4.5 * (1 - lift) - s * 9 * (1 - back),
         );
         mark.style.strokeDashoffset = len * (1 - s);
         tail.style.opacity = adding ? Math.min(1, Math.max(0, (u - 0.63) * 7)) : Math.max(0, 1 - u * 6);
         if (u >= 1) {
           inkPose = null;
-          pose(450, 742, 0);
+          pose(450, 752, 0);
           if (!adding) {
             mark.style.strokeDashoffset = '0';
             mark.style.opacity = inkCount ? '1' : '0';
@@ -961,18 +1197,11 @@
           }),
         );
 
-      fx(s.querySelector('.bc-folded'), [{ opacity: 1 }, { opacity: 0 }], 135, at);
-      fx(
-        s.querySelector('.bc-present'),
-        [
-          { transform: 'translate(84px,83px) rotate(-33deg) scale(.62)', opacity: 0 },
-          { opacity: 1, offset: 0.35 },
-          { transform: 'translate(0,-8px) rotate(2deg) scale(1.015)', offset: 0.8 },
-          { transform: 'none' },
-        ],
-        700,
-        at,
-      );
+      fx(s.querySelector('.bc-present'), [
+        {transform:'rotate(-5deg) scale(.88)'},
+        {transform:'rotate(4deg)',offset:.75},
+        {transform:'none'}
+      ],700,at);
       // Smile through the handoff. Squint briefly as the receipt comes up.
       const pleased = [{ opacity: 0 }, { opacity: 1, offset: .12 }, { opacity: 1, offset: .82 }, { opacity: 0 }];
       fx(s.querySelector('[data-part=resultpeepers]'), pleased.map(f => ({ ...f, opacity: 1 - f.opacity })), 700, at + 75);
@@ -1101,6 +1330,18 @@
       anims.length = 0;
     }
     function receipt(lines, total) {
+      const tmpl = $('.bc-handoff');
+      if(tmpl) {
+        if(!lines.length && !total) return;
+        tmpl.replaceWith(tmpl.content);
+        bindCuddle(part('resulttaro'),'result')(1);
+        seat(part('resulttaro'))(-4);
+        dustPaw({grip:part('resultgrip'),arm:part('resultdustArm'),fold:part('resultdustFold'),free:part('resultrestPaw')},15,180);
+        if(document.documentElement.dataset.mode==='light') for(const el of scene.querySelectorAll('.bc-nap [data-day-src]')) {
+          el.onload=()=>{el.classList.add('bc-ready');el.removeAttribute('data-day-src')};
+          el.setAttribute('href',el.dataset.daySrc);
+        }
+      }
       const entries = $('.bc-entries');
       entries.replaceChildren();
       const sum = $('.bc-sum');

@@ -346,23 +346,13 @@ html[data-mode='light']:is([data-flavor='mango'], [data-theme='mango']) .cafe-sc
 .cafe-scene [data-part='fountain'] {
   transform-origin: 0 0;
 }
-.cafe-scene [data-part='hug'] {
-  transform-origin: 110px 193px;
-}
-.cafe-scene [data-part='squeezeLeft'] {
-  transform-origin: 55px 189px;
-}
-.cafe-scene [data-part='squeezeRight'] {
-  transform-origin: 164px 190px;
-}
 .cafe-scene [data-part='bean'] {
   transform-origin: 0 0;
 }
 .cafe-scene [data-part='lift'] {
   transform-origin: 110px 250px;
 }
-.cafe-scene .bc-nap .bc-readybaby,
-.cafe-scene .bc-folded {
+.cafe-scene .bc-nap .bc-readybaby {
   opacity: 0;
 }
 .cafe-scene [data-part='resulttaro'] .bc-eyeL,
@@ -375,11 +365,8 @@ html[data-mode='light']:is([data-flavor='mango'], [data-theme='mango']) .cafe-sc
 .cafe-scene [data-part='resulttaro'] .bc-junior {
   transform: rotate(-4deg);
 }
-.cafe-scene [data-part='resulthug'] {
-  transform: translateY(-5px);
-}
 .cafe-scene .bc-present {
-  transform-origin: 352px 621px;
+  transform-origin: 361px 614px;
 }
 
 .cafe-scene .bc-nap .bc-readybaby {
@@ -665,7 +652,7 @@ h1{font:665 clamp(60px,7.05vw,96px)/.99 var(--serif);letter-spacing:-.058em;widt
 .mast,nav{gap:22px}#results li{grid-template-columns:100px 1fr;gap:9px}
 .kit-title h2{font-size:42px}
 .finder{margin-top:25px}}
-@media(max-width:920px){.ticket h2{font-size:21px}
+@media(max-width:920px){.ticket :is(h2,h4){font-size:21px}
 .ticket{font-size:15px;padding:21px 4% 22px;width:94%}
 .sum span,#compare{font-size:14px}#compare{padding-inline:10px}
 .pick-note{display:none}
@@ -692,7 +679,7 @@ h1{font:665 clamp(60px,7.05vw,96px)/.99 var(--serif);letter-spacing:-.058em;widt
 .booth{width:100%;max-width:414px}
 .ticket{width:91%;padding-inline:6%}#picks label{min-height:44px}
 .welcome{gap:30px;padding-block:34px 40px}
-.ticket h2{font-size:23px}
+.ticket :is(h2,h4){font-size:23px}
 .kit-title h2{font-size:36px}
 .kit-title p{font-size:16px}
 .kit-title img{display:none}
@@ -749,7 +736,7 @@ h1{font:665 clamp(60px,7.05vw,96px)/.99 var(--serif);letter-spacing:-.058em;widt
 .goal select{padding-inline:7px;margin-left:2px;font-size:15px}
 .goal{font-size:14px}
 .sum span,#compare{font-size:13px}
-.ticket h2{font-size:20px}
+.ticket :is(h2,h4){font-size:20px}
 .ticket{font-size:14px}#picks label{gap:7px}#compare{padding-inline:9px}
 .finder input{font-size:15px}}
 @media(max-width:366px){.mast .get svg{display:none}
@@ -761,8 +748,8 @@ h1{font:665 clamp(60px,7.05vw,96px)/.99 var(--serif);letter-spacing:-.058em;widt
 .proposal>strong{font-size:16px}
 .kit-title h2{font-size:28px}
 .sum span{font-size:12.5px}
-.ticket h2{margin-bottom:2px}
-.ticket h2:before,.ticket h2:after{width:12%}
+.ticket :is(h2,h4){margin-bottom:2px}
+.ticket :is(h2,h4):before,.ticket :is(h2,h4):after{width:12%}
 .goal span{font-size:13px}
 .goal select{padding-inline:2px}
 .strategies button{font-size:14px}}
@@ -803,7 +790,7 @@ h1{font:665 clamp(60px,7.05vw,96px)/.99 var(--serif);letter-spacing:-.058em;widt
 .ticket:before{content:'';position:absolute;inset:0;background:var(--fiber);mix-blend-mode:multiply;opacity:.065;z-index:-1}
 .ticket-copy{display:flex;gap:21px;align-items:center;padding:15px 7%}
 .stamp{width:24%;flex:none;color:var(--printed);transform:rotate(-14deg);opacity:.9}
-.ticket-copy h2{font-size:clamp(22px,2.05vw,29px);letter-spacing:-.04em;line-height:1.14;margin:0 0 7px;text-wrap:balance}
+.ticket-copy :is(h2,h4){font-size:clamp(22px,2.05vw,29px);letter-spacing:-.04em;line-height:1.14;margin:0 0 7px;text-wrap:balance}
 .ticket-copy p{font-size:16px;color:var(--mute);line-height:1.38;text-wrap:pretty;max-width:24ch;font-weight:670}
 #picks{padding:14px 10%;position:relative;display:flex;flex-direction:column;justify-content:center}
 #picks:before,#picks:after{content:'';position:absolute;top:11%;bottom:11%;border-left:2px dashed var(--seam);left:0}#picks:after{left:auto;right:0}
@@ -826,7 +813,7 @@ h1{font:665 clamp(60px,7.05vw,96px)/.99 var(--serif);letter-spacing:-.058em;widt
 .ticket{display:block;padding:24px 7% 29px;mask:linear-gradient(black 0 0) center/100% calc(100% - 15px) no-repeat,conic-gradient(from 135deg at top,black 90deg,transparent 0) top/16px 8px repeat-x,conic-gradient(from -45deg at bottom,black 90deg,transparent 0) bottom/16px 8px repeat-x}
 .ticket-copy{padding:0 0 16px;gap:16px}
 .stamp{display:block;width:18%;max-width:71px}
-.ticket-copy h2{font-size:24px;margin-bottom:5px}
+.ticket-copy :is(h2,h4){font-size:24px;margin-bottom:5px}
 .ticket-copy p{max-width:none;font-size:15px;line-height:1.35}#picks{border-block:1.6px dashed var(--seam);padding:9px 0}#picks label{font-size:16px;gap:10px}#picks:before,#picks:after{display:none}
 .sum{margin:17px 0 0;padding:0;flex-direction:row;gap:6px;justify-content:space-between}
 .sum span{font-size:16px}#compare{padding-inline:15px;min-height:44px;font-size:15px}
@@ -910,7 +897,7 @@ body{background:var(--panel)}
 .intro-note p{font-size:17px;line-height:1.48;color:var(--sub);text-wrap:pretty;max-width:44ch}
 .receipt-wrap{margin:0;filter:drop-shadow(0 6px 13px var(--shadow-c));width:100%;max-width:none}
 .ticket{font-size:16px;padding:26px 6.8% 30px}
-.ticket-copy h2{font-size:26px;margin:0 0 4px}
+.ticket-copy :is(h2,h4){font-size:26px;margin:0 0 4px}
 .ticket-copy p{font-size:15px;color:var(--mute);line-height:1.34}
 .stamp{width:19%}
 #picks{border-block:2px dashed var(--seam);padding-block:8px}#picks label{min-height:44px}#compare{font-size:15px;padding-inline:14px;gap:7px}
@@ -988,7 +975,7 @@ body{background:var(--panel)}
 .intro-note{margin-bottom:18px}
 .receipt-wrap .ticket{padding:22px 6% 25px}
 .sum span,#compare{font-size:14.5px}#compare{padding-inline:11px}#shot{padding:11px}
-.ticket-copy h2{font-size:24px}
+.ticket-copy :is(h2,h4){font-size:24px}
 .ticket-copy p{font-size:14px}
 .questions h2{font-size:38px}}
 @media(min-width:761px) and (max-width:990px){.mast{gap:10px}
@@ -1123,7 +1110,7 @@ body{background:var(--panel)}
 .palette{width:94%;gap:1%}
 .menu .entry>button{font-size:12px}
 .sum span,#compare{font-size:13px}#compare{gap:5px;padding-inline:8px}
-.ticket-copy h2{font-size:21px}
+.ticket-copy :is(h2,h4){font-size:21px}
 .ticket-copy p{font-size:14px}
 .questions h2{font-size:24px}
 .menu .entry>button>img{width:39px;height:39px}
@@ -1313,3 +1300,51 @@ html:not(.enhanced) .booth { overflow:hidden; }
   .mast .get, footer .key { border: 1px solid LinkText; }
   .answers a { color: LinkText; }
 }
+/* Keep the release link quieter than the tour & let the counter breathe. */
+.mast .get,footer .key{background:transparent;border:1.5px solid var(--acc-deep);color:var(--acc-deep);box-shadow:none}
+footer .key:hover{background:var(--cloth)}
+.mast .get:hover{background:var(--acc);color:var(--acc-ink)}
+.mast .mode-btn{min-width:44px;min-height:44px}
+.pitch .actions{align-items:baseline}
+.pitch .actions a{align-self:center;white-space:nowrap}
+.pitch .tour-link{min-height:48px}
+.palette .flavor-btn[aria-pressed=true] span:before{position:absolute;right:100%;top:.32em;margin:0 5px 0 0}
+.palette .flavor-btn:focus-visible{outline:3px solid var(--acc-deep);outline-offset:-3px}
+.palette .flavor-btn:after{background:radial-gradient(ellipse 43% 8% at 50% calc(100% - var(--plank)),#21161b66,transparent)}
+.palette .flavor-btn[aria-pressed=true] svg{transform:scale(1.065) rotate(-3deg)}
+@media(min-width:991px){.palette .pick-note{margin-top:22px;transform:rotate(-6deg)}.palette .pick-note svg{margin-top:3px}}
+@media(min-width:761px){.spread{margin-top:clamp(25px,2.2vw,34px);align-items:start}.menu .entry>button{justify-content:flex-start;text-align:center}.pitch{padding-bottom:8px}}
+.menu .entry>button[aria-pressed=true]:after{height:5px;left:15%;right:15%;clip-path:polygon(0 48%,16% 26%,48% 6%,81% 13%,100% 38%,98% 74%,62% 69%,28% 86%,1% 100%)}
+.ticket-count{font:700 23px/1 var(--chalk);color:var(--printed);margin-left:auto;flex:none;transform:rotate(-5deg)}
+.guide-title{gap:10px}.guide-title h4{line-height:1.08;text-wrap:balance}
+#guide .turn{padding-top:3px}.turn button{line-height:1.25;text-align:right}
+#guide dl {padding-block:14px;margin-block:14px 6px}
+#guide dd{margin-bottom:11px}#guide dd:last-child{margin-bottom:0}
+#guide .turn :is(button,a){text-underline-offset:4px}
+#tour .intro-note p{text-wrap:pretty}
+#toolbox .kit-title p{max-width:60ch}
+#results li{min-height:0;padding-block:19px}
+.answers summary{line-height:1.35;padding-block:16px}
+@media(max-width:760px){
+ .mast .mode-btn{width:44px}.layout .pitch{padding-block:calc(var(--awning) + 20px) 20px}
+ .pitch>p:not(.meta){margin-block:16px 17px;max-width:min(97%,24em)}
+ .palette .flavor-btn[aria-pressed=true] svg{transform:scale(1.025) rotate(-2deg)}
+ .palette .flavor-btn[aria-pressed=true] span:before{width:7px;height:4px;margin-right:3px}
+ .palette .flavor-btn:after{background:none}
+ #tour .heading span,#tour .heading i{display:none}
+ #tour .menu{row-gap:17px}.menu .entry>button{text-align:center;line-height:1.22;text-wrap:balance}
+ #tour .menu .entry>button[aria-pressed=true]:after{bottom:-4px;height:4px}
+ #tour .heading{margin-bottom:18px}.spread{gap:21px;margin-top:22px}
+ #tour .intro-note{max-width:450px;margin-inline:auto}
+ #tour-copy .receipt-wrap{width:100%}.intro-note h3{margin-bottom:9px}
+ .paging button,.paging select{min-height:44px;min-width:44px}
+ #results li{padding-block:16px}
+ .booth .daylight{min-height:44px}
+}
+@media(max-width:365px){.mast{gap:4px}.mast .get{font-size:12.5px}.ticket-count{font-size:20px}.guide-title img{width:41px;height:41px}.guide-title h4{font-size:21px}}
+@media(forced-colors:active){.mast .get{color:LinkText;border:1px solid LinkText}.ticket-count{color:CanvasText;transform:none}.palette .flavor-btn:focus-visible{outline-color:Highlight}.palette .flavor-btn[aria-pressed=true] span:before{display:none}.menu .entry>button[aria-pressed=true]:after{display:none}}
+
+.guide-title{padding-inline-end:5px}
+.guide-title h4{min-width:0;overflow-wrap:break-word}
+#demo-title{font-family:var(--serif);font-weight:670}
+@media(max-width:428px){.guide-title h4{font-size:21px}.guide-title img{width:41px;height:41px}.ticket-count{font-size:20px}}
