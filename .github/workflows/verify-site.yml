@@ -1,0 +1,67 @@
+name: Verify live storefront
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: verify-live-storefront
+  cancel-in-progress: true
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check deployment, release links & script integrity
+        shell: python
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          import base64, hashlib, json, os, re, subprocess, time, urllib.request
+
+          site = 'https://berryclean.github.io/'
+          commit = os.environ['GITHUB_SHA']
+
+          def api(path):
+              return json.loads(subprocess.check_output(['gh', 'api', 'repos/' + path]))
+
+          release = api('estmdll/berryclean/releases/latest')
+          tag = release['tag_name']
+          if not re.fullmatch(r'v[0-9]+[.][0-9]+[.][0-9]+', tag) or release['draft'] or release['prerelease']:
+              raise SystemExit('Expected a stable release')
+          bins = {'berryclean.exe', 'berryclean-setup.exe'}
+          assets = {a['name']: a['browser_download_url'] for a in release['assets'] if a['state'] == 'uploaded'}
+          if not bins.union({'SHA256SUMS.txt'}).issubset(assets):
+              raise SystemExit('Incomplete release')
+          files = {}
+          for name in ['index.html', 'styles.css', 'cafe-scene.js', 'catalog.js', 'storefront.js', 'robots.txt', 'sitemap.xml']:
+              item = api('berryclean/berryclean.github.io/contents/' + name + '?ref=' + commit)
+              if item['encoding'] != 'base64' or item['type'] != 'file':
+                  raise SystemExit('Cannot verify ' + name)
+              files[name] = base64.b64decode(item['content'])
+          html = files['index.html'].decode()
+          if set(re.findall(r'href="([^"]+[.]exe)"', html)) != {assets[b] for b in bins}:
+              raise SystemExit('Download links differ from the stable release')
+          for name, data in files.items():
+              if name.endswith('.js'):
+                  integrity = 'sha384-' + base64.b64encode(hashlib.sha384(data).digest()).decode()
+                  if 'integrity="' + integrity + '"' not in html or "'" + integrity + "'" not in html:
+                      raise SystemExit('Script integrity mismatch: ' + name)
+          remaining = set(files)
+          for attempt in range(12):
+              for name in sorted(remaining):
+                  url = site + name + '?deploy=' + commit
+                  try:
+                      with urllib.request.urlopen(url, timeout=8) as response:
+                          if response.geturl() == url and response.read(len(files[name])+1) == files[name]:
+                              remaining.remove(name)
+                  except OSError:
+                      pass
+              if not remaining:
+                  break
+              time.sleep(10)
+          if remaining:
+              raise SystemExit('Not verified: ' + ', '.join(sorted(remaining)))
+          print('Live storefront verified:', commit, tag, len(files), 'files')
