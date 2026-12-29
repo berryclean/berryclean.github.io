@@ -643,7 +643,8 @@
         };
       }),
     };
-    const media = [matchMedia('(prefers-reduced-motion:reduce)'), matchMedia('(forced-colors:active)')];
+    const media = matchMedia('(prefers-reduced-motion:reduce),(forced-colors:active)');
+    let motionOff = media.matches;
     const anims = [],
       btn = $('.bc-pause');
     let paused = false,
@@ -1403,7 +1404,12 @@
       sync();
     }
     function still() {
-      return media.some((m) => m.matches);
+      return motionOff;
+    }
+    // Reading the live query every frame can swallow a change in Edge.
+    function motionChanged(event) {
+      motionOff = event.matches;
+      sync();
     }
     function active() {
       return visible && !document.hidden && !closed && !covered && !paused && !still() && scene.isConnected;
@@ -1490,7 +1496,7 @@
         dialogs.observe(dialog, { attributes: true, attributeFilter: ['open'] });
       }
     }
-    for (const m of media) m.addEventListener('change', sync);
+    media.addEventListener('change', motionChanged);
     document.addEventListener('visibilitychange', sync);
     function destroy() {
       if (closed) return;
@@ -1500,7 +1506,7 @@
       cancelAnimationFrame(frameId);
       stopPen();
       cancelNap();
-      for (const m of media) m.removeEventListener('change', sync);
+      media.removeEventListener('change', motionChanged);
       document.removeEventListener('visibilitychange', sync);
       btn.onclick = null;
       scene.remove();
